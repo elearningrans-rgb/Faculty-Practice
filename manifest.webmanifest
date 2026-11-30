@@ -1,0 +1,22 @@
+{
+  "name": "Faculty Practice · โรงเรียนพยาบาลรามาธิบดี",
+  "short_name": "FP RSON",
+  "description": "แบบฟอร์มและแดชบอร์ดชั่วโมง Faculty Practice โรงเรียนพยาบาลรามาธิบดี",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0014a1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ชั่วโมงของฉัน (อาจารย์)", "short_name": "ของฉัน", "url": "dashboard.html?p=me", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ผู้บริหาร", "url": "dashboard.html?p=exec", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ผู้ดูแลระบบ", "url": "dashboard.html?p=admin", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
