@@ -1,0 +1,263 @@
+<style>
+.fk{--fk:#4f46e5;--fk2:#eef0ff;--fkl:#e7e7f1;--fks:#64627e;font-family:inherit;color:#1f1d3d}
+.fk *{box-sizing:border-box}
+.fk-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.fk-code{font-size:13px;font-weight:500;padding:3px 10px;border-radius:20px;background:var(--fk2);color:var(--fk)}
+.fk-ttl{font-size:17px;font-weight:500;flex:1;min-width:200px}
+.fk-sv{font-size:12.5px;color:var(--fks);display:flex;gap:6px;align-items:center;white-space:nowrap}.fk-sv.ok{color:#047857}.fk-sv.err{color:#b91c1c}
+.fk-bar{height:6px;border-radius:6px;background:var(--fk2);overflow:hidden;margin-bottom:12px}.fk-bar div{height:100%;background:linear-gradient(90deg,#6366f1,var(--fk));transition:width .35s}
+.fk-steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.fk-steps button{flex-shrink:0;font-family:inherit;font-size:13px;display:flex;align-items:center;gap:6px;border:0;background:#f4f4fb;color:#8b8aa3;border-radius:30px;padding:6px 12px 6px 6px;cursor:pointer}
+.fk-steps button b{width:22px;height:22px;border-radius:50%;background:#e2e2ee;color:#6b6a85;display:grid;place-items:center;font-size:11.5px;font-weight:500}
+.fk-steps button.on{background:var(--fk);color:#fff}.fk-steps button.on b{background:#fff;color:var(--fk)}
+.fk-steps button.dn{background:var(--fk2);color:var(--fk)}.fk-steps button.dn b{background:var(--fk);color:#fff}
+.fk-steps button.bad b{background:#fecaca;color:#b91c1c}
+.fk-body{display:grid;gap:16px;animation:fkin .25s ease}
+@keyframes fkin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.fk-h{font-size:18px;font-weight:500;display:flex;gap:8px;align-items:center}.fk-h i{color:var(--fk)}
+.fk-f{display:grid;gap:6px}.fk-f>label{font-size:14px;font-weight:400}.fk-f>label .rq{color:#dc2626}
+.fk-hint{font-size:12.5px;color:var(--fks);line-height:1.6}
+.fk-in{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--fkl);background:#fafaff;outline:none;color:inherit}
+.fk-in:focus{border-color:var(--fk);box-shadow:0 0 0 3px var(--fk2);background:#fff}.fk-in[readonly]{background:#f1f1f6;color:#55546f}
+textarea.fk-in{min-height:96px;resize:vertical;line-height:1.6}
+.fk-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fk-opts{display:grid;gap:8px}
+.fk-o{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--fkl);border-radius:12px;cursor:pointer;transition:.15s;background:#fff}
+.fk-o:hover{border-color:#c7c9e0}.fk-o.on{border-color:var(--fk);background:#f8f8ff}
+.fk-o input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--fk);flex-shrink:0}
+.fk-o>div{flex:1;min-width:0;font-size:14.5px;line-height:1.55}
+.fk-x{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fk-x .fk-in{flex:1;min-width:150px;font-size:14px;padding:8px 10px}
+.fk-ls{display:grid;gap:8px}
+.fk-r{display:grid;gap:8px;align-items:start;padding:10px;border:1px solid var(--fkl);border-radius:12px;background:#fff;position:relative}
+.fk-r .n{font-size:12px;color:var(--fks)}
+.fk-rc{display:grid;gap:8px}
+.fk-rm{position:absolute;top:6px;right:6px;border:0;background:none;color:#9ca3af;cursor:pointer;font-size:18px;padding:4px}.fk-rm:hover{color:#dc2626}
+.fk-cbs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.fk-cbs label{display:flex;gap:6px;align-items:center;cursor:pointer}.fk-cbs input{accent-color:var(--fk);width:17px;height:17px}
+.fk-add{justify-self:start;font-family:inherit;font-size:14px;display:inline-flex;gap:6px;align-items:center;border:1px dashed #a5a8d6;color:var(--fk);background:#fafaff;border-radius:10px;padding:8px 14px;cursor:pointer}.fk-add:hover{background:var(--fk2)}
+.fk-nav{display:flex;gap:10px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--fkl);flex-wrap:wrap}
+.fk-b{font-family:inherit;font-size:15px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--fkl);background:#fff;color:#3f3d5c;cursor:pointer}
+.fk-b:hover{border-color:var(--fk);color:var(--fk)}.fk-b:disabled{opacity:.5;cursor:default}
+.fk-b.p{background:linear-gradient(135deg,#6366f1,var(--fk));color:#fff;border-color:transparent;box-shadow:0 8px 18px #4f46e540}.fk-b.p:hover{color:#fff;filter:brightness(1.05)}
+.fk-b.g{background:#059669;color:#fff;border-color:transparent;box-shadow:0 8px 18px #05966940}
+.fk-sp{flex:1}
+.fk-rv{display:grid;gap:14px}
+.fk-rs{border:1px solid var(--fkl);border-radius:14px;padding:14px 16px;background:#fff}
+.fk-rs h4{margin:0 0 8px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:8px}.fk-rs h4 a{font-size:13px;color:var(--fk);cursor:pointer;font-weight:400}
+.fk-rs dl{margin:0;display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:6px 12px;font-size:14px}.fk-rs dt{color:var(--fks)}.fk-rs dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.fk-miss{color:#b91c1c;font-size:13.5px;background:#fef2f2;border-radius:12px;padding:10px 14px;line-height:1.7}
+.fk-files{display:grid;gap:8px}.fk-file{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--fkl);border-radius:12px;font-size:14px;background:#fff}
+.fk-file i.ti{font-size:22px;color:var(--fk)}.fk-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fk-file small{color:var(--fks)}
+.fk-file button{border:0;background:none;cursor:pointer;color:#6b7280;font-size:18px}.fk-file button:hover{color:var(--fk)}
+.fk-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;border:2px dashed #c7c9e0;border-radius:14px;color:var(--fks);font-size:14px;cursor:pointer;text-align:center;background:#fafaff}
+.fk-drop:hover,.fk-drop.ov{border-color:var(--fk);color:var(--fk);background:var(--fk2)}.fk-drop i{font-size:30px}
+.fk-hrs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:14px}
+.fk-hrs .fk-b{padding:8px 14px;font-size:14px}
+.fk-ro .fk-in,.fk-ro input,.fk-ro textarea{pointer-events:none}
+@media(min-width:760px){.fk-r.c2 .fk-rc{grid-template-columns:1fr 1fr}.fk-r.c3 .fk-rc{grid-template-columns:2fr 2fr 1fr}.fk-r.c4 .fk-rc{grid-template-columns:1fr 2fr 1.3fr 2fr}}
+@media(max-width:640px){.fk-g2{grid-template-columns:1fr}.fk-rs dl{grid-template-columns:1fr}.fk-rs dt{margin-top:4px}.fk-nav .fk-b{flex:1;justify-content:center}.fk-sp{display:none}.fk-ttl{font-size:15px}}
+</style>
+<script>
+/* FormKit — แบบฟอร์ม F-391 / F-413 / F-412 (ใช้ทั้งหน้าผู้กรอกและหน้าผู้ดูแล) */
+const FK = (() => {
+  const TITLES = ['ผู้ช่วยอาจารย์', 'อาจารย์', 'ผู้ช่วยศาสตราจารย์', 'รองศาสตราจารย์', 'ศาสตราจารย์'];
+  const S = {
+    '391': { name: 'แบบเสนอแผนการปฏิบัติการพยาบาลของอาจารย์', steps: [
+      { t: 'ผู้เสนอ', i: 'user', f: [
+        { k: 'title', l: 'ชื่อแผน/โครงการ (ใช้แสดงในรายการ)', req: 1, ph: 'เช่น คลินิกแผลเรื้อรัง' },
+        { row: [{ k: 'name', l: '1. ชื่อ', req: 1, ro: 1 }, { k: 'phone', l: 'โทรศัพท์', t: 'tel', req: 1 }] },
+        { k: 'branch', l: 'สาขาวิชา', req: 1, ro: 1 },
+        { k: 'expertise', l: '2. สาขาความเชี่ยวชาญ', t: 'area', req: 1, hint: 'ระบุทักษะ/ความเชี่ยวชาญที่จะนำไปใช้ในการปฏิบัติการพยาบาลของท่าน และอาจารย์ผู้ร่วมโครงการ' },
+        { k: 'mode', l: '3. รูปแบบการปฏิบัติการพยาบาล', t: 'radio', req: 1, o: [['single', 'ดำเนินการรายบุคคล'], ['group', 'ดำเนินการรายกลุ่มร่วมกับอาจารย์ที่มีความเชี่ยวชาญในสาขาเดียวกัน']] },
+        { k: 'groupN', l: 'จำนวนอาจารย์ในกลุ่ม (คน)', t: 'num', show: d => d.mode === 'group' },
+        { k: 'members', l: 'รายชื่ออาจารย์ในกลุ่ม (ระบุให้ครบทุกคน)', t: 'list', c: [['v', 'ชื่อ-นามสกุล']], show: d => d.mode === 'group' } ] },
+      { t: 'สถานที่', i: 'building-hospital', f: [
+        { k: 'site', l: '4. ชื่อสถานบริการที่ไปปฏิบัติ', t: 'checks', req: 1, o: [['hosp', 'โรงพยาบาล', [['site_hosp', 'ชื่อโรงพยาบาล']]], ['phc', 'ศูนย์บริการสาธารณสุข', [['site_phc', 'ระบุ']]], ['rpst', 'โรงพยาบาลส่งเสริมสุขภาพตำบล (รพสต.)', [['site_rpst', 'ระบุ']]], ['ecd', 'ศูนย์พัฒนาเด็กปฐมวัย', [['site_ecd', 'ระบุ']]], ['comm', 'ชุมชน', [['site_comm', 'ระบุชุมชน']]], ['other', 'อื่น ๆ', [['site_other', 'ระบุ']]]] },
+        { k: 'unit', l: '5. หน่วยบริการ/คลินิกที่ไปปฏิบัติการพยาบาล (ระบุทุกแห่ง)', t: 'checks', req: 1, o: [['ipd', 'หอผู้ป่วยใน', [['unit_ipd', 'ระบุหอผู้ป่วย']]], ['opd', 'หน่วยตรวจผู้ป่วยนอกหรือคลินิกการพยาบาลเฉพาะทาง', [['unit_opd', 'ระบุคลินิก']]], ['pcu', 'หน่วยบริการระดับปฐมภูมิ', [['unit_pcu', 'ระบุ']]], ['comm', 'ปฏิบัติการพยาบาลในชุมชน', [['unit_comm', 'ระบุ']]], ['other', 'อื่น ๆ', [['unit_other', 'ระบุ']]]] },
+        { k: 'fptype', l: '6. ประเภทของ Faculty practice', t: 'checks', req: 1, o: [['opd', 'ปฏิบัติการพยาบาลที่หน่วยตรวจผู้ป่วยนอก'], ['pcu', 'ปฏิบัติการพยาบาลในหน่วยบริการระดับปฐมภูมิ'], ['ipd', 'ปฏิบัติการพยาบาลที่หอผู้ป่วยใน'], ['comm', 'ปฏิบัติการพยาบาลในชุมชน'], ['other', 'อื่น ๆ', [['fptype_other', 'ระบุ']]]] } ] },
+      { t: 'กลุ่มเป้าหมาย', i: 'users-group', f: [
+        { k: 'target', l: '7. กลุ่มเป้าหมาย', t: 'checks', req: 1, o: [
+          ['newborn', 'ทารกแรกเกิด - 1 เดือน ที่มีภาวะเจ็บป่วย'], ['child_risk', 'ผู้ป่วยเด็กอายุ 1 เดือน - 21 ปี ที่มีปัญหาสุขภาพหรือเป็นกลุ่มเสี่ยง'],
+          ['child_chronic', 'ผู้ป่วยเด็กอายุ 1 เดือน - 21 ปี ที่เจ็บป่วยด้วยโรคเรื้อรัง'], ['child_chronic2', 'ผู้ป่วยเด็กอายุ 1 เดือน - 21 ปี ที่เจ็บป่วยด้วยโรคเรื้อรัง (ช่องที่ 2 ในแบบฟอร์ม)'], ['ecd', 'ศูนย์ปฐมวัย'],
+          ['adult_chronic', 'ผู้ป่วยอายุ >21 ปี ป่วยด้วยโรคเรื้อรัง ที่โรงพยาบาลรามาธิบดี', [['t_ac_age', 'ถึงอายุ (ปี)'], ['t_ac_sys', 'ระบบ'], ['t_ac_clinic', 'คลินิก'], ['t_ac_ward', 'หอผู้ป่วย']]],
+          ['adult_icu', 'ผู้ป่วยอายุ >21 ปี ขึ้นไป ป่วยในระยะวิกฤติ ที่โรงพยาบาลรามาธิบดี', [['t_icu_age', 'ถึงอายุ (ปี)'], ['t_icu_ward', 'หอผู้ป่วย']]],
+          ['elder', 'ผู้ป่วยผู้สูงอายุ ที่โรงพยาบาลรามาธิบดี', [['t_el_clinic', 'คลินิก'], ['t_el_ward', 'หอผู้ป่วย']]],
+          ['preg', 'สตรีตั้งครรภ์และให้นมบุตร'], ['comm', 'ผู้ป่วย/ผู้รับบริการในชุมชน'], ['other', 'อื่น ๆ', [['t_other', 'ระบุ']]]] } ] },
+      { t: 'ทีมสุขภาพ', i: 'stethoscope', f: [
+        { k: 'nurses', l: '8.1 พยาบาลวิชาชีพ', t: 'list', c: [['name', 'ชื่อ-นามสกุล'], ['pos', 'ตำแหน่ง']] },
+        { k: 'doctors', l: '8.2 แพทย์', t: 'list', c: [['name', 'ชื่อ-นามสกุล'], ['pos', 'ตำแหน่ง']] } ] },
+      { t: 'เหตุผลและเป้าหมาย', i: 'target-arrow', f: [
+        { k: 'rationale', l: '9. หลักการและเหตุผล', t: 'area', req: 1, hint: 'ภาษาที่สื่อสารเข้าใจง่าย ชัดเจนในเหตุผลและความจำเป็น เน้นประโยชน์ที่คาดว่าจะได้รับ' },
+        { k: 'objectives', l: '10. วัตถุประสงค์', t: 'list', req: 1, c: [['v', 'วัตถุประสงค์']], hint: 'ชัดเจน วัดหรือเก็บข้อมูลได้ เน้นผลลัพธ์ที่กลุ่มเป้าหมายได้รับ' },
+        { k: 'indicators', l: '11. ตัวชี้วัดผลลัพธ์และเครื่องมือที่ใช้ประเมิน', t: 'list', req: 1, c: [['v', 'ตัวชี้วัด (เช่น ร้อยละ 80 ของผู้เข้าร่วมมีความรู้เพิ่มขึ้น)'], ['tool', 'เครื่องมือ']] } ] },
+      { t: 'วิธีดำเนินการ', i: 'calendar-time', f: [
+        { k: 'period', l: '12. ระยะเวลาปฏิบัติงาน', t: 'area', req: 1, hint: 'เช่น ทุกวันพฤหัสบดี เวลา 8.00-12.00 น. ปฏิบัติงาน Direct care ที่คลินิก... ระหว่างวันที่ ... ถึงวันที่ ... (มีวงรอบ 1 ปีการศึกษา ระบุให้ครบทุกสถานบริการ)' },
+        { k: 'activity', l: '13.1 รูปแบบกิจกรรม', req: 1, ph: 'เช่น Direct care, Consultation' },
+        { k: 'steps', l: '13.2 ขั้นตอนดำเนินงาน', t: 'area', req: 1 },
+        { k: 'sched', l: '13.3 แผนตารางดำเนินการ (รายกลุ่มให้ระบุให้ครบทุกคน)', t: 'list', req: 1, c: [['name', 'รายชื่ออาจารย์'], ['when', 'วันและเวลาดำเนินการ'], ['hrs', 'จำนวนชั่วโมง', 'num']] },
+        { k: 'improve', l: 'หมายเหตุ: กรณีโครงการต่อเนื่อง ระบุประเด็นการปรับปรุงจากปีก่อนหน้า', t: 'area' } ] },
+      { t: 'ประโยชน์และผู้รับผิดชอบ', i: 'award', f: [
+        { k: 'benefits', l: '14. ประโยชน์ที่คาดว่าจะได้รับ', t: 'list', req: 1, c: [['v', 'ประโยชน์']], hint: 'ไม่ซ้ำกับตัวชี้วัด เช่น ทักษะขั้นสูงที่เพิ่มขึ้น พัฒนาการเรียนการสอนในวิชาใด นวัตกรรม คู่มือ' },
+        { row: [{ k: 'head_branch', l: '15. หัวหน้าสาขาวิชา' }, { k: 'head_name', l: 'ชื่อ' }] }, { k: 'head_phone', l: 'โทรศัพท์หัวหน้าสาขา', t: 'tel' },
+        { row: [{ k: 'fp_name', l: '16. ผู้รับผิดชอบ Faculty Practice (รอง/ผู้ช่วยผู้อำนวยการฯ)' }, { k: 'fp_phone', l: 'โทรศัพท์', t: 'tel' }] },
+        { k: '_files', l: 'ไฟล์แนบ (ถ้ามี)', t: 'files' } ] } ] },
+    '413': { name: 'แบบเสนอแผนและผลการปฏิบัติการพยาบาล รายบุคคล', one: 1, steps: [
+      { t: 'ข้อมูลผู้กรอก', i: 'user', f: [
+        { row: [{ k: 'name', l: '1. ชื่อ-นามสกุล', req: 1, ro: 1 }, { k: 'position', l: 'ตำแหน่ง', t: 'select', o: TITLES, req: 1 }] },
+        { row: [{ k: 'branch', l: 'สาขาวิชา', req: 1, ro: 1 }, { k: 'phone', l: 'โทรศัพท์', t: 'tel', req: 1 }] },
+        { k: 'expertise', l: 'สาขาความเชี่ยวชาญ', t: 'area', req: 1, hint: 'ระบุทักษะ/ความเชี่ยวชาญที่จะนำไปใช้ในการปฏิบัติการพยาบาลของท่าน' } ] },
+      { t: 'ส่วนที่ 1 แผน', i: 'list-check', f: [
+        { k: 'plans', l: '2. โครงการที่ปฏิบัติ', t: 'list', req: 1, c: [['code', 'รหัสโครงการ'], ['pname', 'ชื่อโครงการ/คลินิก'], ['role', 'สถานะ', 'sel', ['หัวหน้าโครงการ', 'ผู้ร่วมโครงการ']], ['plan', 'แผนการปฏิบัติ']] },
+        { k: 'kpis', l: '3. ตัวชี้วัดผลลัพธ์รายบุคคล', t: 'list', req: 1, c: [['code', 'รหัสโครงการ'], ['pname', 'ชื่อโครงการ/คลินิก'], ['kpi', 'ตัวชี้วัดผลลัพธ์รายบุคคล']] } ] },
+      { t: 'ส่วนที่ 2 ผล', i: 'chart-bar', f: [
+        { k: '_hours', t: 'hours' },
+        { k: 'results', l: 'ผลการปฏิบัติ (กรอกปลายปีการศึกษา)', t: 'list', c: [['code', 'รหัสโครงการ'], ['pname', 'ชื่อโครงการ'], ['role', 'สถานะ', 'sel', ['หัวหน้าโครงการ', 'ผู้ร่วมโครงการ']], ['hours', 'ชั่วโมงที่ปฏิบัติจริง', 'num'], ['use', 'การนำไปใช้ประโยชน์', 'cbs', [['use_teach', 'การเรียนการสอน'], ['use_service', 'บริการวิชาการ'], ['use_research', 'วิจัย']]], ['evidence', 'หลักฐาน']] },
+        { k: '_files', l: 'ไฟล์หลักฐาน (ถ้ามี)', t: 'files' } ] } ] },
+    '412': { name: 'แบบรายงานผลลัพธ์การปฏิบัติการพยาบาลของอาจารย์', steps: [
+      { t: 'โครงการ', i: 'clipboard-text', f: [
+        { k: 'project', l: 'ชื่อโครงการ', req: 1 },
+        { k: 'target', l: 'กลุ่มเป้าหมาย', req: 1 },
+        { k: 'loc', l: 'สถานที่', t: 'checks', req: 1, o: [['rama', 'โรงพยาบาลรามาธิบดี', [['loc_ipd', 'หอผู้ป่วยใน (ระบุ)'], ['loc_opd', 'หน่วยตรวจผู้ป่วยนอก (ระบุ)'], ['loc_sup', 'สนับสนุนการรักษา (ระบุ)']]], ['comm', 'ชุมชน / โรงเรียน', [['loc_comm', 'ระบุ']]], ['other', 'อื่น ๆ', [['loc_other', 'ระบุ']]]] },
+        { row: [{ k: 'start', l: 'ระยะเวลาดำเนินโครงการ เริ่มต้น', req: 1, ph: 'เช่น 1 ส.ค. 2569' }, { k: 'end', l: 'สิ้นสุด', req: 1, ph: 'เช่น 31 ก.ค. 2570' }] },
+        { k: 'owner', l: 'ผู้รับผิดชอบดำเนินโครงการ', req: 1 },
+        { k: 'members', l: 'ผู้ร่วมโครงการ (เฉพาะอาจารย์ที่เป็นสมาชิกโครงการทั้งหมด)', t: 'list', c: [['v', 'ชื่อ-นามสกุล'], ['hrs', 'ชั่วโมงปฏิบัติการพยาบาล', 'num']] } ] },
+      { t: 'วัตถุประสงค์', i: 'target-arrow', f: [
+        { k: 'objectives', l: '1. วัตถุประสงค์', t: 'list', req: 1, c: [['v', 'วัตถุประสงค์']] },
+        { k: 'indicators', l: '2. ตัวชี้วัดและเกณฑ์ที่กำหนดในโครงการ', t: 'list', req: 1, c: [['v', 'ตัวชี้วัดและเกณฑ์']] },
+        { row: [{ k: 'target2', l: '3. กลุ่มเป้าหมาย', req: 1 }, { k: 'target2_n', l: 'จำนวน (ราย)', t: 'num', req: 1 }] } ] },
+      { t: 'ผลการดำเนินงาน', i: 'chart-line', f: [
+        { k: 'ok', l: '4.1 ตัวชี้วัดที่สำเร็จตามที่กำหนด', t: 'list', c: [['v', 'ตัวชี้วัด / ผลที่ได้']] },
+        { k: 'notok', l: '4.2 ตัวชี้วัดที่ไม่สำเร็จตามที่กำหนด', t: 'list', c: [['v', 'ตัวชี้วัด / ผลที่ได้']] },
+        { k: 'prob', l: '5. ปัญหา/อุปสรรคในการดำเนินโครงการ', t: 'radio', req: 1, o: [['none', 'ไม่มี'], ['yes', 'มี']] },
+        { k: 'prob_detail', l: 'รายละเอียดปัญหา', t: 'area', show: d => d.prob === 'yes' },
+        { k: 'prob_fix', l: 'แนวทางแก้ไข', t: 'area', show: d => d.prob === 'yes' } ] },
+      { t: 'การนำไปใช้', i: 'bulb', f: [
+        { k: 'manage', l: '6. วิธีการจัดการกับผลลัพธ์ที่ได้จากโครงการ (ตอบได้มากกว่า 1 ข้อ)', t: 'checks', req: 1, o: [['m1', 'นำผลลัพธ์ไปใช้เป็นแนวทางปรับปรุงและพัฒนาคุณภาพบริการพยาบาลร่วมกับฝ่ายการพยาบาล'], ['m2', 'ให้คำปรึกษาทางคลินิกในการดูแลผู้ป่วยที่มีปัญหาสุขภาพซับซ้อนแก่บุคลากรของฝ่ายการพยาบาล'], ['m3', 'ร่วมจัดทำมาตรฐาน แนวปฏิบัติการพยาบาล หรือคู่มือการดูแลผู้ป่วยร่วมกับฝ่ายการพยาบาล'], ['m4', 'เผยแพร่องค์ความรู้ แนวปฏิบัติ หรือนวัตกรรม สู่การเรียนรู้ร่วมกันภายในหน่วยงานและฝ่ายการพยาบาล'], ['m5', 'พัฒนาต่อยอดเป็นผลงานวิชาการ การวิจัย หรือการพัฒนางานประจำสู่งานวิจัย (R2R)'], ['other', 'อื่น ๆ', [['manage_other', 'โปรดระบุ']]]] },
+        { k: 'use', l: '7. พันธกิจที่จะนำความรู้และทักษะไปใช้ประโยชน์ (ตอบได้มากกว่า 1 ข้อ)', t: 'checks', req: 1, o: [['teach', 'พัฒนาการจัดการเรียนการสอน', [['use_c1', 'วิชาที่ 1'], ['use_c2', 'วิชาที่ 2'], ['use_c3', 'วิชาที่ 3']]], ['service', 'จัดบริการวิชาการ', [['use_service_t', 'เรื่อง']]], ['research', 'ทำโครงการวิจัย หรือ นวัตกรรม', [['use_research_t', 'เรื่อง']]]] },
+        { k: 'knowledge', l: '8. สรุปองค์ความรู้ที่ได้จากการทำโครงการฯ', t: 'list', req: 1, c: [['v', 'องค์ความรู้']] } ] },
+      { t: 'ไฟล์แนบ', i: 'paperclip', f: [{ k: '_files', l: 'ไฟล์หลักฐาน (ถ้ามี) เช่น รายงาน รูปภาพ', t: 'files' }] } ] }
+  };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const empty = v => v == null || (Array.isArray(v) ? !v.filter(x => typeof x !== 'object' || Object.values(x).some(y => y !== '' && y !== false && y != null)).length : String(v).trim() === '');
+  const flat = s => s.f.flatMap(x => x.row || [x]);
+
+  /** opt = {id, readonly, files:[], onSave(mode,data)→Promise, onHours()→Promise([{project,hours}]), upload(file)→Promise(files), removeFile(fid)→Promise(files), openFile(fid), onClose} */
+  function mount(el, f, data, opt) {
+    const sc = S[f], d = JSON.parse(JSON.stringify(data || {})); let cur = 0, dirty = false, tmr = null, files = opt.files || [];
+    const N = sc.steps.length; let tried = false;
+    el.innerHTML = `<div class="fk${opt.readonly ? ' fk-ro' : ''}"><div class="fk-top"><span class="fk-code">F-${f}</span><span class="fk-ttl">${esc(sc.name)}<small style="display:block;font-size:13px;color:var(--fks);font-weight:300">ปีการศึกษา ${esc(d.ay || '')}</small></span><span class="fk-sv" data-sv></span></div><div class="fk-bar"><div></div></div><div class="fk-steps"></div><div class="fk-host"></div><div class="fk-nav"></div></div>`;
+    const $ = q => el.querySelector(q), host = $('.fk-host');
+    const sv = (t, c) => { const s = $('[data-sv]'); s.className = 'fk-sv ' + (c || ''); s.innerHTML = t; };
+    const missing = () => { const m = []; sc.steps.forEach((s, i) => flat(s).forEach(x => { if (x.req && (!x.show || x.show(d)) && empty(d[x.k])) m.push([i, x.l]); })); return m; };
+    function changed() {
+      if (opt.readonly) return; dirty = true; sv('<i class="ti ti-pencil"></i>ยังไม่บันทึก'); clearTimeout(tmr);
+      if (opt.onSave && !opt.noAuto) tmr = setTimeout(() => save('draft', true), 4000);
+    }
+    function save(mode, auto) {
+      clearTimeout(tmr); if (!opt.onSave) return Promise.resolve();
+      sv('<i class="ti ti-loader-2"></i>กำลังบันทึก…');
+      return opt.onSave(mode, d).then(r => { dirty = false; sv('<i class="ti ti-cloud-check"></i>บันทึกแล้ว ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }), 'ok'); return r; })
+        .catch(e => { sv('<i class="ti ti-alert-triangle"></i>บันทึกไม่สำเร็จ', 'err'); if (!auto) throw e; });
+    }
+    function steps() {
+      const miss = tried ? new Set(missing().map(m => m[0])) : new Set();
+      $('.fk-steps').innerHTML = sc.steps.map((s, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : i < cur ? 'dn' : ''}${miss.has(i) ? ' bad' : ''}"><b>${i + 1}</b>${esc(s.t)}</button>`).join('') + `<button type="button" data-i="${N}" class="${cur === N ? 'on' : ''}"><b><i class="ti ti-checks"></i></b>ตรวจทานและส่ง</button>`;
+      $('.fk-bar div').style.width = ((cur + 1) / (N + 1) * 100) + '%';
+      $('.fk-steps').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.i));
+      const on = $('.fk-steps .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+    function go(i) { cur = Math.max(0, Math.min(N, i)); render(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    const inp = (x, v, cls) => x.t === 'area' ? `<textarea class="fk-in" data-k="${x.k}" ${x.ro ? 'readonly' : ''} placeholder="${esc(x.ph || '')}">${esc(v)}</textarea>`
+      : x.t === 'select' ? `<select class="fk-in" data-k="${x.k}"><option value="">— เลือก —</option>${x.o.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input class="fk-in ${cls || ''}" data-k="${x.k}" value="${esc(v)}" ${x.ro ? 'readonly' : ''} ${x.t === 'num' ? 'inputmode="decimal"' : x.t === 'tel' ? 'inputmode="tel"' : ''} placeholder="${esc(x.ph || '')}">`;
+    const lab = x => x.l ? `<label>${esc(x.l)}${x.req ? ' <span class="rq">*</span>' : ''}</label>` : '';
+    function field(x) {
+      if (x.row) return `<div class="fk-g2">${x.row.map(field).join('')}</div>`;
+      if (x.show && !x.show(d)) return '';
+      const v = d[x.k]; let h = '';
+      if (x.t === 'radio' || x.t === 'checks') {
+        const multi = x.t === 'checks', arr = multi ? (Array.isArray(v) ? v : []) : [v];
+        h = `<div class="fk-opts">${x.o.map(([ov, ol, ex]) => { const on = arr.indexOf(ov) >= 0; return `<label class="fk-o ${on ? 'on' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${x.k}" data-g="${x.k}" value="${ov}" ${on ? 'checked' : ''}><div>${esc(ol)}${on && ex ? `<div class="fk-x">${ex.map(([ek, ep]) => `<input class="fk-in" data-k="${ek}" value="${esc(d[ek] || '')}" placeholder="${esc(ep)}">`).join('')}</div>` : ''}</div></label>`; }).join('')}</div>`;
+      } else if (x.t === 'list') {
+        let a = Array.isArray(v) && v.length ? v : [{}]; d[x.k] = a;
+        h = `<div class="fk-ls" data-l="${x.k}">${a.map((it, n) => `<div class="fk-r c${Math.min(4, x.c.length)}"><span class="n">${n + 1}.</span><div class="fk-rc">${x.c.map(([ck, cl, ct, co]) =>
+          ct === 'sel' ? `<select class="fk-in" data-c="${ck}" data-n="${n}"><option value="">${esc(cl)}</option>${co.map(o => `<option ${it[ck] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+          : ct === 'cbs' ? `<div class="fk-cbs" style="grid-column:1/-1"><span style="color:var(--fks)">${esc(cl)}:</span>${co.map(([bk, bl]) => `<label><input type="checkbox" data-c="${bk}" data-n="${n}" ${it[bk] ? 'checked' : ''}>${esc(bl)}</label>`).join('')}</div>`
+          : `<input class="fk-in" data-c="${ck}" data-n="${n}" value="${esc(it[ck] || '')}" placeholder="${esc(cl)}" ${ct === 'num' ? 'inputmode="decimal"' : ''}>`).join('')}</div>${a.length > 1 && !opt.readonly ? `<button type="button" class="fk-rm" data-rm="${n}" title="ลบแถว"><i class="ti ti-x"></i></button>` : ''}</div>`).join('')}
+          ${opt.readonly ? '' : `<button type="button" class="fk-add" data-add><i class="ti ti-plus"></i>เพิ่มรายการ</button>`}</div>`;
+      } else if (x.t === 'files') {
+        h = `<div class="fk-files">${files.map(z => `<div class="fk-file"><i class="ti ti-file"></i><span>${esc(z.name)} <small>${(z.size / 1048576).toFixed(2)} MB</small></span><button type="button" data-open="${z.id}" title="ดาวน์โหลด"><i class="ti ti-download"></i></button>${opt.readonly ? '' : `<button type="button" data-del="${z.id}" title="ลบ"><i class="ti ti-trash"></i></button>`}</div>`).join('')}
+          ${opt.readonly || !opt.upload ? (files.length ? '' : '<span class="fk-hint">ไม่มีไฟล์แนบ</span>') : `<label class="fk-drop"><i class="ti ti-cloud-upload"></i><b>คลิกหรือลากไฟล์มาวาง</b><span>PDF รูปภาพ Word Excel · ไม่เกิน 10 MB ต่อไฟล์</span><input type="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx"></label>`}</div>`;
+      } else if (x.t === 'hours') {
+        return opt.onHours && !opt.readonly ? `<div class="fk-hrs"><i class="ti ti-bolt" style="font-size:22px"></i><div style="flex:1;min-width:200px">ดึงชั่วโมงที่ปฏิบัติจริงของท่านในปีการศึกษา ${esc(d.ay || '')} จากระบบ Faculty Practice มาใส่ในตารางให้อัตโนมัติ</div><button type="button" class="fk-b" data-hours><i class="ti ti-download"></i>ดึงชั่วโมงจริงจากระบบ</button></div>` : '';
+      } else h = inp(x, v == null ? '' : v);
+      return `<div class="fk-f">${lab(x)}${x.hint ? `<div class="fk-hint">${esc(x.hint)}</div>` : ''}${h}</div>`;
+    }
+    const fmt = (x, v) => {
+      if (x.t === 'radio') { const o = x.o.find(o => o[0] === v); return o ? o[1] : ''; }
+      if (x.t === 'checks') return (v || []).map(k => { const o = x.o.find(o => o[0] === k); if (!o) return ''; const ex = (o[2] || []).map(([ek, ep]) => d[ek] ? ep + ': ' + d[ek] : '').filter(Boolean).join(' · '); return '• ' + o[1] + (ex ? ' (' + ex + ')' : ''); }).filter(Boolean).join('\n');
+      if (x.t === 'list') return (v || []).filter(it => Object.values(it).some(y => y !== '' && y !== false && y != null)).map((it, n) => (n + 1) + '. ' + x.c.map(([ck, cl, ct, co]) => ct === 'cbs' ? co.filter(b => it[b[0]]).map(b => b[1]).join(', ') : it[ck] ? (x.c.length > 1 && ck !== 'v' && ck !== 'name' && ck !== 'pname' ? cl + ': ' : '') + it[ck] : '').filter(Boolean).join(' · ')).join('\n');
+      return v == null ? '' : String(v);
+    };
+    function review() {
+      const m = missing();
+      return `<div class="fk-rv">${m.length ? `<div class="fk-miss"><b><i class="ti ti-alert-circle"></i> ยังกรอกไม่ครบ ${m.length} ข้อ</b> (บันทึกร่างได้ แต่ต้องกรอกให้ครบก่อนส่ง)<br>${m.map(([i, l]) => `<a style="cursor:pointer;text-decoration:underline" data-go="${i}">ขั้นที่ ${i + 1}: ${esc(l)}</a>`).join('<br>')}</div>` : `<div class="fk-hrs"><i class="ti ti-circle-check" style="font-size:22px"></i>กรอกครบทุกข้อที่จำเป็นแล้ว ตรวจทานแล้วกด "ส่งแบบฟอร์ม"</div>`}
+        ${sc.steps.map((s, i) => `<div class="fk-rs"><h4>${i + 1}. ${esc(s.t)}${opt.readonly ? '' : `<a data-go="${i}"><i class="ti ti-pencil"></i> แก้ไข</a>`}</h4><dl>${flat(s).filter(x => x.l && x.t !== 'files' && (!x.show || x.show(d))).map(x => `<dt>${esc(x.l)}</dt><dd>${esc(fmt(x, d[x.k])) || '<span style="color:#c0bfd0">—</span>'}</dd>`).join('')}${flat(s).some(x => x.t === 'files') ? `<dt>ไฟล์แนบ</dt><dd>${files.length ? files.map(z => esc(z.name)).join('\n') : '—'}</dd>` : ''}</dl></div>`).join('')}</div>`;
+    }
+    function render() {
+      steps();
+      host.innerHTML = `<div class="fk-body">${cur < N ? `<div class="fk-h"><i class="ti ti-${sc.steps[cur].i}"></i>${esc(sc.steps[cur].t)}</div>${sc.steps[cur].f.map(field).join('')}` : review()}</div>`;
+      const b = opt.buttons || {};
+      $('.fk-nav').innerHTML = `<button type="button" class="fk-b" data-prev ${cur === 0 ? 'disabled' : ''}><i class="ti ti-chevron-left"></i>ย้อนกลับ</button><span class="fk-sp"></span>`
+        + (opt.readonly ? '' : `<button type="button" class="fk-b" data-save><i class="ti ti-device-floppy"></i>${esc(b.save || 'บันทึกร่าง')}</button>`)
+        + (cur < N ? `<button type="button" class="fk-b p" data-next>ถัดไป<i class="ti ti-chevron-right"></i></button>` : (opt.readonly || b.noSubmit ? '' : `<button type="button" class="fk-b g" data-submit><i class="ti ti-send"></i>${esc(b.submit || 'ส่งแบบฟอร์ม')}</button>`))
+        + (opt.extra ? opt.extra : '');
+      bind();
+    }
+    function bind() {
+      host.querySelectorAll('[data-k]').forEach(i => i.addEventListener('input', () => { d[i.dataset.k] = i.value; changed(); }));
+      host.querySelectorAll('select[data-k]').forEach(i => i.addEventListener('change', () => { d[i.dataset.k] = i.value; changed(); }));
+      host.querySelectorAll('[data-g]').forEach(i => i.addEventListener('change', () => {
+        const k = i.dataset.g; if (i.type === 'radio') d[k] = i.value; else { const a = new Set(d[k] || []); i.checked ? a.add(i.value) : a.delete(i.value); d[k] = [...a]; }
+        changed(); const y = scrollY; render(); scrollTo(0, y);
+      }));
+      host.querySelectorAll('[data-l]').forEach(box => {
+        const k = box.dataset.l;
+        box.querySelectorAll('[data-c]').forEach(i => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => { d[k][+i.dataset.n][i.dataset.c] = i.type === 'checkbox' ? i.checked : i.value; changed(); }));
+        const add = box.querySelector('[data-add]'); if (add) add.onclick = () => { d[k].push({}); changed(); render(); const r = host.querySelectorAll(`[data-l="${k}"] .fk-r`); const l = r[r.length - 1]; if (l) { const q = l.querySelector('input,select'); q && q.focus(); } };
+        box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { d[k].splice(+b.dataset.rm, 1); changed(); render(); });
+      });
+      host.querySelectorAll('[data-go]').forEach(a => a.onclick = () => go(+a.dataset.go));
+      host.querySelectorAll('[data-open]').forEach(b => b.onclick = () => opt.openFile && opt.openFile(b.dataset.open));
+      host.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('ลบไฟล์นี้?')) return; opt.removeFile(b.dataset.del).then(fl => { files = fl; render(); }); });
+      const fi = host.querySelector('.fk-drop input'), dz = host.querySelector('.fk-drop');
+      if (fi) {
+        const up = list => { const a = [...list]; if (!a.length) return; dz.innerHTML = '<i class="ti ti-loader-2"></i><b>กำลังอัปโหลด…</b>';
+          a.reduce((p, file) => p.then(() => opt.upload(file).then(fl => { files = fl; })), Promise.resolve()).catch(e => alert(e.message || e)).then(render); };
+        fi.onchange = () => up(fi.files);
+        ['dragover', 'dragenter'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('ov'); }));
+        dz.addEventListener('dragleave', () => dz.classList.remove('ov')); dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('ov'); up(e.dataTransfer.files); });
+      }
+      const hb = host.querySelector('[data-hours]');
+      if (hb) hb.onclick = () => { hb.disabled = true; hb.innerHTML = '<i class="ti ti-loader-2"></i>กำลังดึง…';
+        opt.onHours().then(list => {
+          if (!list.length) { alert('ไม่พบชั่วโมงของท่านในปีการศึกษา ' + d.ay); return render(); }
+          const rs = (d.results || []).filter(it => Object.values(it).some(y => y)); let add = 0, upd = 0;
+          list.forEach(h => { const r = rs.find(it => String(it.pname || '').trim() === h.project); if (r) { r.hours = String(h.hours); upd++; } else { const pl = (d.plans || []).find(p => p.pname === h.project) || {}; rs.push({ code: pl.code || '', pname: h.project, role: pl.role || '', hours: String(h.hours) }); add++; } });
+          d.results = rs; changed(); render(); alert('ดึงชั่วโมงแล้ว: เพิ่ม ' + add + ' โครงการ · ปรับชั่วโมง ' + upd + ' โครงการ\nรวม ' + list.reduce((s, h) => s + h.hours, 0) + ' ชั่วโมง');
+        }).catch(e => { alert(e.message || e); render(); }); };
+      const nv = $('.fk-nav');
+      nv.querySelector('[data-prev]').onclick = () => go(cur - 1);
+      const nx = nv.querySelector('[data-next]'); if (nx) nx.onclick = () => { if (dirty && opt.onSave && !opt.noAuto) save('draft', true); go(cur + 1); };
+      const s = nv.querySelector('[data-save]'); if (s) s.onclick = () => { s.disabled = true; save('draft').catch(e => alert(e.message || e)).then(() => s.disabled = false); };
+      const sb = nv.querySelector('[data-submit]');
+      if (sb) sb.onclick = () => {
+        tried = true; const m = missing(); if (m.length && !opt.admin) { render(); alert('กรุณากรอกให้ครบ ' + m.length + ' ข้อก่อนส่ง'); return; }
+        sb.disabled = true; save('submit').then(r => opt.onSubmitted && opt.onSubmitted(r)).catch(e => { alert(e.message || e); sb.disabled = false; });
+      };
+    }
+    render();
+    return { data: () => d, setFiles: fl => { files = fl; render(); }, isDirty: () => dirty, save, go };
+  }
+  return { S, mount, esc };
+})();
+</script>

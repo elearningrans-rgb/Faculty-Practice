@@ -3,7 +3,7 @@
 import re, shutil, os
 SRC = 'gas/'
 OUT = './'
-VER = '2026-12-01-1'
+VER = '2026-12-01-2'
 FK = open(SRC + 'FormKit.html', encoding='utf-8').read()
 
 HEAD = '''<script src="config.js?v=''' + VER + '''"></script>
