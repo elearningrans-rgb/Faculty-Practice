@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(/^(exec|admin|me)$/.test(new URLSearchParams(location.search).get('p')||''))location.replace('dashboard.html'+location.search);</script>
-<script src="config.js?v=2026-12-01-3"></script>
+<script src="config.js?v=2026-12-01-4"></script>
 <script>window.FP_Q=new URLSearchParams(location.search);window.FP_BASE=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');</script>
 <script>(function(){var U=window.FP_API||'';function mk(ok,no){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,no)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);if(!/^(https:\/\/script\.google\.com\/|http:\/\/localhost)/.test(U)){no&&setTimeout(function(){no(new Error('ยังไม่ได้ตั้งค่า FP_API ในไฟล์ config.js'))});return}fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,a:a})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(r){if(r&&r.e!==undefined){no&&no(new Error(r.e))}else{ok&&ok(r?r.v:undefined)}}).catch(function(e){no&&no(new Error(/HTTP|JSON|Unexpected/.test(String(e&&e.message))?'เซิร์ฟเวอร์ตอบกลับผิดปกติ กรุณาลองใหม่':'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจอินเทอร์เน็ต'))})}}})}window.google={script:{run:mk()}}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -218,7 +218,14 @@ body{background:var(--bg)}
 .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(20,22,43,.06)}
 .tile .top{display:flex;align-items:center;gap:10px}.code2{font-size:13px;font-weight:500;padding:3px 10px;border-radius:6px;background:#e6e9fb;color:var(--brand);white-space:nowrap}
 .tile h3{font-size:17px;font-weight:500;line-height:1.45;margin:0}.tile .meta2{font-size:13.5px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap}.tile .meta2 i{color:var(--brand-o)}
-.tile .acts{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px}.tile .acts .pri{flex:1 1 180px}
+.tile .acts{display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:auto;padding-top:6px}.tile .acts .pri,.tile .acts .dis{flex:1 1 auto;min-width:0}
+.ib2{display:inline-grid;justify-items:center;gap:2px;min-width:64px;padding:6px 4px;border:1px solid #cfd4dc;border-bottom-width:2px;border-bottom-color:#b6bcc7;border-radius:8px;background:#fff;color:#1f2430;font:inherit;font-size:11.5px;line-height:1.2;cursor:pointer;flex-shrink:0}
+.ib2 i{font-size:22px;color:var(--brand)}.ib2:hover{background:#f3f4f7}.ib2:active{transform:translateY(1px)}.ib2[disabled]{opacity:.6}
+.sheet{position:fixed;inset:0;background:rgba(6,10,46,.55);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}.sheet.open{display:flex;animation:fade .15s}
+.sheet .dlg{max-width:480px}.sheet .grab{display:none;width:44px;height:5px;border-radius:5px;background:#d6d9e2;margin:0 auto 14px}
+.srow{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:10px;color:var(--ink);text-decoration:none}.srow:hover{background:#f7f8fb}
+.srow .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;color:#fff;flex-shrink:0}
+.srow b{display:block;font-weight:500}.srow span{font-size:13px;color:var(--sub)}.srow .go{margin-left:auto;color:#9aa0ae;font-size:20px}
 .lnk{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}.lnk:hover{color:var(--brand-h)}
 .tg{font-size:12.5px;padding:3px 9px;border-radius:6px;margin-left:auto;white-space:nowrap}.tg.ok{background:#ecfdf5;color:#047857}.tg.d{background:#fff7e6;color:#8a5a00}.tg.b{background:#fef2f2;color:#b42318}.tg.off{background:#f1f2f6;color:#6b6f80}
 .row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
@@ -254,9 +261,9 @@ body{background:var(--bg)}
  .l2strip{padding:14px 16px 62px}.l2main{margin-top:-48px;gap:14px}.tiles{grid-template-columns:1fr;gap:14px}.tile{padding:16px}
  .mrow{grid-template-columns:58px minmax(0,1fr);row-gap:8px}.mrow .st2,.mrow .ac{grid-column:2;justify-self:start}
  .how2{display:none}body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .bbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+ .bbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
  .bbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:var(--sub);text-decoration:none;cursor:pointer}.bbar a i{font-size:22px}.bbar a.on{color:var(--brand);font-weight:500;box-shadow:inset 0 2px 0 var(--brand-o)}
- .shade{align-items:flex-end;padding:0}.dlg{width:100%;border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:92vh}
+ .shade,.sheet{align-items:flex-end;padding:0}.sheet .dlg{max-width:none}.sheet .grab{display:block}.sheet .x{top:18px}.ib2{min-width:58px;font-size:11px}.dlg{width:100%;border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:92vh}
  #pwaBtn{bottom:calc(80px + env(safe-area-inset-bottom))!important}#pwaTip{bottom:calc(76px + env(safe-area-inset-bottom))!important}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
@@ -550,7 +557,12 @@ const FK = (() => {
 </main>
 <footer class="l2f" id="staff"><span>© <span id="cy">2569</span> พัฒนาโปรแกรม หน่วยพัฒนาวิชาชีพการพยาบาล โรงเรียนพยาบาลรามาธิบดี (RSON Faculty Practice) โรงเรียนพยาบาลรามาธิบดี</span><span>เจ้าหน้าที่: <a href="dashboard.html?p=exec" target="_top">ผู้บริหาร</a> · <a href="dashboard.html?p=admin" target="_top">ผู้ดูแลระบบ</a></span></footer>
 
-<nav class="bbar" id="bbar"><a class="on" data-b="forms"><i class="ti ti-forms"></i>แบบฟอร์ม</a><a data-b="mine"><i class="ti ti-folder-open"></i>ฟอร์มของฉัน</a><a href="dashboard.html?p=me" target="_top"><i class="ti ti-clock-hour-4"></i>ชั่วโมงของฉัน</a></nav>
+<nav class="bbar" id="bbar"><a class="on" data-b="forms"><i class="ti ti-forms"></i>แบบฟอร์ม</a><a data-b="mine"><i class="ti ti-folder-open"></i>ฟอร์มของฉัน</a><a href="dashboard.html?p=me" target="_top"><i class="ti ti-clock-hour-4"></i>ชั่วโมงของฉัน</a><a data-b="staff"><i class="ti ti-building"></i>เจ้าหน้าที่</a></nav>
+
+<div class="sheet" id="staffS" role="dialog" aria-modal="true" aria-label="สำหรับเจ้าหน้าที่"><div class="dlg"><div class="grab"></div><button class="x" id="sX" aria-label="ปิด">×</button>
+  <h3>สำหรับเจ้าหน้าที่</h3><p class="s" style="margin-bottom:4px">เข้าด้วยชื่อผู้ใช้และรหัสผ่านที่ได้รับจากผู้ดูแลระบบ</p>
+  <a class="srow" href="dashboard.html?p=exec" target="_top"><div class="ic" style="background:#0f766e"><i class="ti ti-chart-dots-3"></i></div><div><b>ผู้บริหาร</b><span>ดูภาพรวม รายงาน และสรุปแบบฟอร์ม · ดูอย่างเดียว</span></div><i class="ti ti-chevron-right go"></i></a>
+  <a class="srow" href="dashboard.html?p=admin" target="_top"><div class="ic" style="background:#d94600"><i class="ti ti-shield-cog"></i></div><div><b>ผู้ดูแลระบบ</b><span>จัดการข้อมูล แบบฟอร์ม อีเมล และผู้ใช้งาน</span></div><i class="ti ti-chevron-right go"></i></a></div></div>
 
 <div class="shade" id="auth" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="dlg">
   <button class="x" id="aX" aria-label="ปิด">×</button>
@@ -630,11 +642,11 @@ function cards() {
     const lbl = f === '413' && mine.length ? 'เปิดฉบับของฉัน' : dr ? 'กรอกต่อ / ฉบับใหม่' : 'กรอกออนไลน์';
     return `<article class="tile"><div class="top"><span class="code2">F-${f}</span>${tag}</div><h3>${esc(FK.S[f].name)}</h3>
       <div class="meta2">${CARD[f].who.map(w => `<span><i class="ti ti-${w[0]}"></i> ${w[1]}</span>`).join('')}</div>
-      <div class="acts">${on ? `<button class="btn pri" data-new="${f}"><i class="ti ti-pencil"></i>${lbl}</button>` : `<span class="btn dis" style="flex:1 1 180px"><i class="ti ti-lock"></i>ยังไม่เปิดรับ</span>`}
-        <button class="lnk" data-blank="${f}">ฟอร์มเปล่า</button><button class="lnk" data-mine="${f}">ฉบับที่กรอกแล้ว</button></div></article>`; }).join('');
+      <div class="acts">${on ? `<button class="btn pri" data-new="${f}"><i class="ti ti-pencil"></i>${lbl}</button>` : `<span class="btn dis"><i class="ti ti-lock"></i>ยังไม่เปิดรับ</span>`}
+        <button class="ib2" data-blank="${f}" title="ดาวน์โหลดฟอร์มเปล่า (.docx)" aria-label="ดาวน์โหลดฟอร์มเปล่า F-${f}"><i class="ti ti-file-download"></i>ฟอร์มเปล่า</button><button class="ib2" data-mine="${f}" title="ฉบับที่กรอกแล้วของฉัน" aria-label="ฉบับที่กรอกแล้ว F-${f}"><i class="ti ti-file-check"></i>ที่กรอกแล้ว</button></div></article>`; }).join('');
   $('forms').querySelectorAll('[data-new]').forEach(b => b.onclick = () => want({ t: 'new', f: b.dataset.new }));
   $('forms').querySelectorAll('[data-mine]').forEach(b => b.onclick = () => want({ t: 'mine', f: b.dataset.mine }));
-  $('forms').querySelectorAll('[data-blank]').forEach(b => b.onclick = () => { busy(b, 1, 'กำลังเตรียม…'); run('fpBlank', b.dataset.blank).then(dl).catch(e => toast(e.message, 1)).then(() => busy(b, 0)); });
+  $('forms').querySelectorAll('[data-blank]').forEach(b => b.onclick = () => { busy(b, 1, ''); run('fpBlank', b.dataset.blank).then(dl).catch(e => toast(e.message, 1)).then(() => busy(b, 0)); });
 }
 function renderMine() {
   if (!SES) { $('mineR').innerHTML = ''; $('mineB').innerHTML = `<div class="lock"><i class="ti ti-lock"></i><div class="t"><b>ยืนยันตัวตนเพื่อดูฟอร์มที่กรอกไว้</b><span>กรอกต่อ แก้ไข หรือดาวน์โหลด Word ฉบับที่กรอกแล้ว</span></div><button class="btn pri" id="bLogin"><i class="ti ti-login"></i>เข้าสู่ระบบด้วย OTP</button></div>`; $('bLogin').onclick = () => openAuth({ t: 'mine' }); return; }
@@ -745,8 +757,13 @@ $('meBtn').onclick = e => { e.stopPropagation(); $('meDd').hidden = !$('meDd').h
 document.addEventListener('click', e => { if (!$('meDd').hidden && !$('meDd').contains(e.target)) $('meDd').hidden = true; if (!$('stDd').hidden && !$('stDd').contains(e.target)) $('stDd').hidden = true; });
 $('meDd').querySelector('[data-go="mine"]').onclick = () => { $('meDd').hidden = true; want({ t: 'mine' }); };
 $('bOut').onclick = logout;
-document.querySelectorAll('#bbar [data-b]').forEach(a => a.onclick = () => { document.querySelectorAll('#bbar a').forEach(x => x.classList.toggle('on', x === a));
+document.querySelectorAll('#bbar [data-b]').forEach(a => a.onclick = () => {
+  if (a.dataset.b === 'staff') return openStaff();
+  document.querySelectorAll('#bbar a').forEach(x => x.classList.toggle('on', x === a));
   if (a.dataset.b === 'forms') scrollTo({ top: 0, behavior: 'smooth' }); else want({ t: 'mine' }); });
+function openStaff() { $('staffS').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeStaff() { $('staffS').classList.remove('open'); if (!$('wz').classList.contains('open') && !$('auth').classList.contains('open')) document.body.style.overflow = ''; }
+$('sX').onclick = closeStaff; $('staffS').addEventListener('click', e => { if (e.target === $('staffS')) closeStaff(); });
 
 /* ---------- ฟอร์มของฉัน ---------- */
 function loadMine() {
@@ -808,7 +825,7 @@ function closeWz(force) {
   $('wz').classList.remove('open'); document.body.style.overflow = ''; $('wzB').innerHTML = ''; W = null; if (SES) loadMine();
 }
 $('wzX').onclick = () => closeWz();
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('wz').classList.contains('open')) closeWz(); else if ($('auth').classList.contains('open')) closeAuth(); else { $('meDd').hidden = true; $('stDd').hidden = true; } });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('wz').classList.contains('open')) closeWz(); else if ($('auth').classList.contains('open')) closeAuth(); else if ($('staffS').classList.contains('open')) closeStaff(); else { $('meDd').hidden = true; $('stDd').hidden = true; } });
 addEventListener('beforeunload', e => { if (W && W.isDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
 $('cy').textContent = new Date().getFullYear() + 543;
