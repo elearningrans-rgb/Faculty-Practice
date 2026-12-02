@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0014a1">
-<script src="config.js?v=2026-12-02-3"></script>
+<script src="config.js?v=2026-12-02-4"></script>
 <script>window.FP_Q=new URLSearchParams(location.search);window.FP_BASE=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');</script>
 <script>(function(){var U=window.FP_API||'';function mk(ok,no){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,no)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);if(!/^(https:\/\/script\.google\.com\/|http:\/\/localhost)/.test(U)){no&&setTimeout(function(){no(new Error('ยังไม่ได้ตั้งค่า FP_API ในไฟล์ config.js'))});return}fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,a:a})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(r){if(r&&r.e!==undefined){no&&no(new Error(r.e))}else{ok&&ok(r?r.v:undefined)}}).catch(function(e){no&&no(new Error(/HTTP|JSON|Unexpected/.test(String(e&&e.message))?'เซิร์ฟเวอร์ตอบกลับผิดปกติ กรุณาลองใหม่':'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจอินเทอร์เน็ต'))})}}})}window.google={script:{run:mk()}}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1332,7 +1332,7 @@ function openLogin(gate) {
     $('lGo').disabled = true; $('lErr').textContent = '';
     try {
       const a = GAS ? await new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).login(u, p, PORTAL, navigator.userAgent))
-        : (u === 'admin' && p === 'Rson@123' ? { token: 'demo', exp: Date.now() + 8 * 36e5, role: 'admin', user: 'admin' } : (() => { throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); })());
+        : (() => { throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); })();
       AUTH.set(a); const gt = $('gate'); if (gt) gt.remove(); else closeM();
       if (GAS && !D) { document.body.insertAdjacentHTML('beforeend', '<div id="load"><div><div class="spin"></div>กำลังโหลดข้อมูล…</div></div>'); boot(); toast('ยินดีต้อนรับ ' + (a.name || a.user)); return; }
       setAdminUI(); if (a.role === 'admin') go('form'); toast('เข้าสู่ระบบแล้ว' + (GAS ? '' : ' (โหมดตัวอย่าง บันทึกจริงไม่ได้)'));
