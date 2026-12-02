@@ -15,7 +15,7 @@ const API_FN = {
   // แดชบอร์ดส่วนตัวของอาจารย์
   meRequestOtp, meVerifyOtp,
   // ประวัติการเข้าใช้งาน (ผู้ดูแลระบบ)
-  loginLogList
+  loginLogList, titleSave, titleDelete
 };
 function doPost(e) {
   let out;
