@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0014a1">
-<script src="config.js?v=2026-12-01-2"></script>
+<script src="config.js?v=2026-12-02-1"></script>
 <script>window.FP_Q=new URLSearchParams(location.search);window.FP_BASE=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');</script>
 <script>(function(){var U=window.FP_API||'';function mk(ok,no){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,no)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);if(!/^(https:\/\/script\.google\.com\/|http:\/\/localhost)/.test(U)){no&&setTimeout(function(){no(new Error('ยังไม่ได้ตั้งค่า FP_API ในไฟล์ config.js'))});return}fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,a:a})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(r){if(r&&r.e!==undefined){no&&no(new Error(r.e))}else{ok&&ok(r?r.v:undefined)}}).catch(function(e){no&&no(new Error(/HTTP|JSON|Unexpected/.test(String(e&&e.message))?'เซิร์ฟเวอร์ตอบกลับผิดปกติ กรุณาลองใหม่':'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจอินเทอร์เน็ต'))})}}})}window.google={script:{run:mk()}}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -73,7 +73,7 @@ tfoot td{font-weight:500;background:#f8f8fd;position:sticky;bottom:0}
 #load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:100;font-size:16px;color:var(--sub)}
 .spin{width:38px;height:38px;border:4px solid var(--pri2);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}@keyframes sp{to{transform:rotate(360deg)}}
 .pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--sub)}
-.chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important}.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;cursor:pointer}.opt:hover{border-color:var(--pri)}.view{display:none}.view.on{display:block}.muted{color:var(--sub)}.mb{margin-bottom:14px}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important}.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;cursor:pointer}.opt:hover{border-color:var(--pri)}.view{display:none}.view.on{display:block}.pk{position:relative}.card:has(.pk.on){position:relative;z-index:40;overflow:visible}.pk .pkl{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--solid,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;z-index:30;max-height:360px;overflow:auto;display:none}.pk.on .pkl{display:block}.pkg{font-size:12px;color:var(--sub);padding:8px 12px 2px;display:flex;gap:6px;align-items:center}.pki{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.45}.pki:hover,.pki.on{background:var(--pri2)}.pki small{display:block;color:var(--sub);font-size:12px}.pkc{font-family:monospace;font-size:12px;color:var(--pri);background:var(--pri2);border-radius:4px;padding:1px 6px;white-space:nowrap;margin-top:2px}.pkf{position:sticky;bottom:0;background:var(--solid,#fff);border-top:1px solid var(--line);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sub)}.pki mark{background:#FAC775;color:#412402;border-radius:2px}.muted{color:var(--sub)}.mb{margin-bottom:14px}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:170px;padding:28px 20px;border:2px dashed #c7cbe8;border-radius:16px;background:#fafbff;text-align:center;color:var(--sub);cursor:pointer;transition:.15s}.drop:hover,.drop.over{border-color:var(--pri);background:var(--pri2)}.drop .ic{width:56px;height:56px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:28px;margin-bottom:4px;transition:.15s}.drop:hover .ic,.drop.over .ic{background:var(--pri);color:#fff;transform:translateY(-2px)}.drop .t1{font-size:15px;font-weight:500;color:var(--ink)}.drop .t1 u{color:var(--pri);text-decoration:none}.drop .t2{font-size:12px}.drop .fn{display:none;margin-top:6px;padding:4px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--ink)}.drop.has .fn{display:inline-flex;gap:6px;align-items:center}
 .menu{position:relative;display:inline-block}.menu .dd{display:none;position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;min-width:230px;z-index:20;padding:6px}
 .menu.on .dd{display:block}.dd a{display:flex;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer}.dd a:hover{background:var(--pri2);color:var(--pri)}
@@ -582,7 +582,7 @@ const FK = (() => {
         <label>เวลาเริ่ม<input id="iStart" type="time"></label>
         <label>เวลาสิ้นสุด<input id="iEnd" type="time"></label>
         <label><span class="req">จำนวนชั่วโมง</span><input id="iHrs" type="number" step="0.25" min="0"></label>
-        <label class="full"><span class="req">โครงการ (เลือก หรือพิมพ์ชื่อใหม่)</span><input id="iProj" list="dlJ"></label>
+        <label class="full"><span class="req">โครงการ (พิมพ์ชื่อ รหัส หรือผู้รับผิดชอบ แล้วเลือกจากรายการ)</span><div class="pk" id="pk"><input id="iProj" autocomplete="off" placeholder="เช่น หัวใจ, SLE, FP021, อภิญญา" style="width:100%"><div class="pkl" id="pkl"></div></div></label>
         <label><span class="req">ประเภทโครงการ</span><select id="iType"></select></label>
         <label>ผู้รับผิดชอบโครงการ<input id="iOwner"></label>
         <label>สถานะตรวจสอบ<input id="iStatus" list="dlS" value="บันทึกใหม่"></label>
@@ -704,8 +704,11 @@ function idx() {
   D.pIdx = {}; D.P.forEach((p, i) => D.pIdx[p[0]] = i);
   D.Pq = D.P.map(p => [p[1]].concat(String(p[4] || '').split('|').filter(Boolean)).map(sq)); D.Jq = D.J.map(j => sq(j[0])); qCache = ['', null];
   D.jIdx = {}; D.J.forEach((j, i) => D.jIdx[j[0]] = i);
+  D.jKey = {}; D.J.forEach((j, i) => [j[0]].concat(String(j[6] || '').split('|')).forEach(n => { const k = pjK(n); if (k && D.jKey[k] === undefined) D.jKey[k] = i; }));
   D.bOrd = D.B.map((b, i) => i).sort((a, b) => D.B[a].localeCompare(D.B[b], 'th'));
 }
+const pjK = s => String(s || '').trim().replace(/^(ชื่อ)?\s*โครงการ/, '').replace(/[\s:.\/,\-–"“”‘’'()]/g, '').toLowerCase();
+const pjFind = s => { const i = D.jKey[pjK(s)]; return i === undefined ? -1 : i; };
 function fillFilters() {
   const keep = ['fAY', 'fB', 'fT'].map(i => $(i).value);
   $('fAY').innerHTML = '<option value="">ทุกปีการศึกษา</option>' + AYD.map(y => `<option value="${y}">${yl(y)}</option>`).join('');
@@ -889,7 +892,36 @@ function editRec(id) {
 
 /* ---------- form ---------- */
 $('iPerson').oninput = () => { const m = $('iPerson').value.match(/^(\d+)\s*-\s*(.+)$/); if (!m) return; const p = D.P[D.pIdx[m[1]]]; if (p) { $('iPid').value = p[0]; $('iName').value = p[1]; $('iBranch').value = p[2]; } };
-$('iProj').oninput = () => { const j = D.J[D.jIdx[$('iProj').value]]; if (j) { $('iType').value = j[1]; $('iOwner').value = j[2]; } };
+/* ---------- ช่องเลือกโครงการ (ต้องเลือกจากทะเบียนโครงการ) ---------- */
+let pkSel = [], pkOn = -1;
+function pkPick(i) { const j = D.J[i]; if (!j) return; $('iProj').value = j[0]; $('iType').value = j[1]; $('iOwner').value = j[2]; $('pk').classList.remove('on'); }
+function pkDraw() {
+  const q = $('iProj').value.trim(), k = pjK(q), ay = $('iDate').value ? String(ayOf($('iDate').value)) : '', pid = $('iPid').value.trim(), br = $('iBranch').value.trim();
+  const hl = t => { const s = esc(t); if (!q) return s; const i = String(t).toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? s : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+  const all = $('pkAll') && $('pkAll').checked;
+  const ok = D.J.map((j, i) => i).filter(i => { const j = D.J[i]; if (j[3] === 'ไม่ใช้งาน') return false; if (!all && ay && j[5] && !String(j[5]).split(',').includes(ay)) return false; return !k || pjK([j[0], j[2], j[4], j[6]].join(' ')).includes(k); });
+  const recent = [], seen = new Set(); if (pid) D.R.filter(r => String(D.P[r[1]][0]) === pid).sort((a, b) => b[3] < a[3] ? -1 : 1).forEach(r => { if (recent.length < 5 && !seen.has(r[2])) { seen.add(r[2]); recent.push(r[2]); } });
+  const bi = D.B.indexOf(br), mine = new Set(bi < 0 ? [] : D.R.filter(r => r[8] === bi && (!ay || String(r[11]) === ay)).map(r => r[2]));
+  const g = [['ti-history', 'ที่อาจารย์คนนี้ลงล่าสุด', ok.filter(i => seen.has(i))], ['ti-users', 'สาขาเดียวกัน', ok.filter(i => !seen.has(i) && mine.has(i))], ['ti-list', all || !ay ? 'โครงการทั้งหมด' : 'โครงการในปีการศึกษา ' + ay, ok.filter(i => !seen.has(i) && !mine.has(i))]];
+  pkSel = []; let h = '';
+  g.forEach(([ic, t, L]) => { if (!L.length) return; h += `<div class="pkg"><i class="ti ${ic}"></i>${t}</div>`; L.forEach(i => { const j = D.J[i]; h += `<div class="pki" data-i="${i}">${j[4] ? `<span class="pkc">${esc(j[4])}</span>` : ''}<div>${hl(j[0])}<small>${hl(j[2] || '')}</small></div></div>`; pkSel.push(i); }); });
+  if (!pkSel.length) h += `<div class="pkg" style="padding:12px">ไม่พบ “${esc(q)}”${ay && !all ? ' ในปีการศึกษา ' + ay : ''}</div>`;
+  h += `<div class="pkf"><label class="chk" id="pkAllL" style="font-size:12px;cursor:pointer"><input type="checkbox" id="pkAll" ${all ? 'checked' : ''}> แสดงทุกปี</label><span>↑ ↓ เลื่อน · Enter เลือก</span><button type="button" class="btn" id="pkNew" style="color:#d94600;border-color:#d94600"><i class="ti ti-plus"></i>ไม่พบ เพิ่มโครงการใหม่</button></div>`;
+  $('pkl').innerHTML = h; pkOn = -1;
+  $('pkl').querySelectorAll('.pki').forEach(e => e.onmousedown = ev => { ev.preventDefault(); pkPick(+e.dataset.i); });
+  $('pkAllL').onmousedown = ev => { ev.preventDefault(); $('pkAll').checked = !$('pkAll').checked; pkDraw(); }; $('pkAllL').onclick = ev => ev.preventDefault();
+  $('pkNew').onmousedown = ev => { ev.preventDefault(); $('pk').classList.remove('on'); mKind = 'project'; editMaster(); if ($('m0') && q) $('m0').value = q; };
+}
+$('iProj').onfocus = () => { $('pk').classList.add('on'); pkDraw(); };
+$('iProj').oninput = () => { $('pk').classList.add('on'); pkDraw(); const i = pjFind($('iProj').value); if (i >= 0) { $('iType').value = D.J[i][1]; $('iOwner').value = D.J[i][2]; } };
+$('iProj').onblur = () => setTimeout(() => $('pk').classList.remove('on'), 150);
+$('iProj').onkeydown = e => {
+  if (!$('pk').classList.contains('on')) return;
+  const it = [...$('pkl').querySelectorAll('.pki')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pkOn = Math.max(0, Math.min(it.length - 1, pkOn + (e.key === 'ArrowDown' ? 1 : -1))); it.forEach((x, n) => x.classList.toggle('on', n === pkOn)); it[pkOn] && it[pkOn].scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (it[pkOn < 0 ? 0 : pkOn]) pkPick(+it[pkOn < 0 ? 0 : pkOn].dataset.i); }
+  else if (e.key === 'Escape') $('pk').classList.remove('on');
+};
 function calcH() { const s = $('iStart').value, e = $('iEnd').value; if (!s || !e) return; let m = (+e.slice(0, 2) * 60 + +e.slice(3)) - (+s.slice(0, 2) * 60 + +s.slice(3)); if (m < 0) m += 1440; $('iHrs').value = Math.round(m / 60 * 100) / 100; }
 $('iStart').onchange = $('iEnd').onchange = calcH;
 function updAY() { const d = $('iDate').value; $('iAY').value = d ? `ปีการศึกษา ${ayOf(d)} · ปีงบ ${fyOf(d)}` : ''; }
@@ -907,6 +939,7 @@ async function saveForm(again) {
   if (!(o.hours > 0)) miss.push('จำนวนชั่วโมง (> 0)');
   const p = pin(); if (!p) return openLogin();
   if (miss.length) return $('fErr').textContent = 'กรอกให้ครบ: ' + miss.join(', ');
+  { const ji = pjFind(o.project); if (ji < 0) return $('fErr').textContent = 'เลือกโครงการจากรายการ (ถ้าไม่มี กด "เพิ่มโครงการใหม่" ในช่องโครงการ)'; o.project = D.J[ji][0]; }
   if (yLocked(o.date)) return $('fErr').textContent = `ปีการศึกษา ${yLocked(o.date)} ปิดการบันทึกแล้ว`;
   if (o.hours > 16) $('fErr').textContent = 'คำเตือน: ชั่วโมงเกิน 16 ชม. — ตรวจสอบอีกครั้ง';
   if (!o.id && D.R.some(r => D.P[r[1]][0] == o.pid && r[3] === o.date && r[4] === o.start && D.J[r[2]][0] === o.project) && !confirm('มีรายการนี้อยู่แล้ว (คน/วัน/เวลา/โครงการเดียวกัน) บันทึกซ้ำหรือไม่?')) return;
@@ -954,7 +987,9 @@ function readFile(f) {
       if (P) { if (!o.name) { o.name = P[1]; auto.push('ชื่อ'); } if (!o.branch) { o.branch = P[2]; auto.push('สาขา'); } }
       o.hours = +o.hours || 0;
       if (!o.hours && o.start && o.end) { let m = (+o.end.slice(0, 2) * 60 + +o.end.slice(3)) - (+o.start.slice(0, 2) * 60 + +o.start.slice(3)); if (m < 0) m += 1440; o.hours = Math.round(m / 60 * 100) / 100; auto.push('ชั่วโมง'); }
-      const J = D.J[D.jIdx[o.project]];
+      const ji = pjFind(o.project); if (ji >= 0 && D.J[ji][0] !== o.project) { o.project = D.J[ji][0]; auto.push('ชื่อโครงการ'); }
+      const J = D.J[ji];
+      if (o.project && !J) err.push('โครงการไม่อยู่ในข้อมูลหลัก');
       if (J) { if (!o.type) { o.type = J[1]; auto.push('ประเภท'); } if (!o.owner && J[2]) { o.owner = J[2]; auto.push('ผู้รับผิดชอบ'); } }
       if (!o.pid) err.push('ไม่มีรหัสบุคคล'); else if (!P && !o.name) err.push('รหัสใหม่ ต้องกรอกชื่อ');
       if (!o.branch) err.push('ไม่มีสาขา');
@@ -1072,7 +1107,7 @@ function mRows() {
   const q = sq($('mQ').value), rq = rq_($('mQ').value), hit = a => !rq || (q && a.some(x => sq(x).includes(q))) || rq_(a.join('|')).includes(rq);
   if (mKind === 'person') { const u = usageMap(0, r => r[1]); return D.P.filter(p => !fixT || badTitle(p)).map((p, i) => ({ key: p[0], cells: [p[0], esc(p[1]), short(p[2]), st(p[3])], u: u[i] })).filter(x => hit([x.key, D.P[D.pIdx[x.key]][1], D.P[D.pIdx[x.key]][2]])); }
   if (mKind === 'branch') { const u = usageMap(0, r => r[8]); return D.BS.map(b => { const i = D.B.indexOf(b[0]); return { key: b[0], cells: [esc(b[0]), D.P.filter(p => p[2] === b[0]).length, st(b[1])], u: u[i] }; }).filter(x => hit([x.key])); }
-  if (mKind === 'project') { const u = usageMap(0, r => r[2]); return D.J.map((j, i) => ({ key: j[0], cells: [`<div style="white-space:normal;min-width:260px">${esc(j[0])}</div>`, esc(j[1]), esc(j[2]), st(j[3])], u: u[i] })).filter(x => hit([x.key, D.J[D.jIdx[x.key]][2]])); }
+  if (mKind === 'project') { const u = usageMap(0, r => r[2]); return D.J.map((j, i) => ({ key: j[0], cells: [`<div style="white-space:normal;min-width:260px">${j[4] ? `<span class="pkc">${esc(j[4])}</span> ` : ''}${esc(j[0])}${j[5] ? `<div class="muted" style="font-size:12px">ปี ${esc(j[5])}${j[6] ? ' · ชื่ออื่น ' + String(j[6]).split('|').length + ' ชื่อ' : ''}</div>` : ''}</div>`, esc(j[1]), esc(j[2]), st(j[3])], u: u[i] })).filter(x => hit([x.key, D.J[D.jIdx[x.key]][2], D.J[D.jIdx[x.key]][4] || '', D.J[D.jIdx[x.key]][6] || ''])); }
   if (mKind === 'type') { const u = usageMap(0, r => r[9]); return D.T.map((t, i) => ({ key: t, cells: [esc(t), `<div style="white-space:normal;max-width:380px;font-size:12px" class="muted">${esc((D.types[i] || [])[1] || '')}</div>`, D.J.filter(j => j[1] === t).length], u: u[i] })).filter(x => hit([x.key])); }
   if (mKind === 'year') { const u = usageMap(0, r => r[11]); return AYS.filter(Boolean).map(y => { const f = D.Y.find(x => +x[0] === y); return { key: y, cells: [y, f ? thDate(f[1]) : '<span class="tag w">ยังไม่ตั้งค่า</span>', f ? thDate(f[2]) : '', f && f[3] === 'ปิด' ? '<span class="tag w"><i class="ti ti-lock"></i> ปิดบันทึก</span>' : '<span class="tag g">เปิด</span>', esc(f ? f[4] : '')], u: u[y], noYear: !f }; }).reverse(); }
 }
@@ -1144,8 +1179,9 @@ function editMaster(key) {
     f = `<label><span class="req">รหัสบุคคล</span><input id="m0" type="number" value="${p[0]}"></label><label><span class="req">คำนำหน้า / ตำแหน่ง</span><select id="mT">${titleOpts(splitName(p[1])[0])}</select></label><label><span class="req">ชื่อ นามสกุล (ไม่ต้องใส่ตำแหน่ง)</span><input id="mN" value="${esc(splitName(p[1])[1])}"></label><input type="hidden" id="m1"><div class="full muted" style="font-size:13px">ชื่อที่จะแสดง: <b id="mPrev">${esc(p[1])}</b> · เปลี่ยนแล้วระบบแก้ชื่อในทุกรายการของคนนี้ให้ และเก็บชื่อเดิมไว้ค้นหา${p[4] ? `<br>ชื่อเดิมที่เคยใช้: ${String(p[4]).split('|').filter(Boolean).map(n => `<span class="tag" style="margin:2px">${esc(n)}</span>`).join('')}` : ''}</div><label><span class="req">สาขา</span><select id="m2">${opts(D.BS.map(b => b[0]), p[2])}</select></label><label>สถานะ<select id="m3">${opts(['ใช้งาน', 'ไม่ใช้งาน'], p[3])}</select></label><label class="full">อีเมล (ใช้รับรหัส OTP เมื่อกรอกแบบฟอร์ม)<input id="mE" type="email" value="${esc(p[5] || '')}" placeholder="name@mahidol.ac.th"></label>${isNew ? '' : '<label class="chk full"><input type="checkbox" id="oB"> ปรับสาขาในข้อมูลเดิมทั้งหมดของอาจารย์คนนี้ด้วย (ถ้าไม่เลือก จะใช้สาขาใหม่กับข้อมูลที่บันทึกต่อจากนี้เท่านั้น)</label>'}`; }
   if (k === 'branch') { const b = isNew ? ['', 'ใช้งาน'] : D.BS.find(x => x[0] === key);
     f = `<label class="full"><span class="req">ชื่อสาขา</span><input id="m0" value="${esc(b[0])}" placeholder="สาขาวิชาการพยาบาล…"></label><label>สถานะ<select id="m1">${opts(['ใช้งาน', 'ไม่ใช้งาน'], b[1])}</select></label>`; }
-  if (k === 'project') { const j = isNew ? ['', D.T[0], '', 'ใช้งาน'] : D.J[D.jIdx[key]];
+  if (k === 'project') { const j = isNew ? ['', D.T[0], '', 'ใช้งาน', '', String(ayOf(TODAY)), ''] : D.J[D.jIdx[key]];
     f = `<label class="full"><span class="req">ชื่อโครงการ</span><input id="m0" value="${esc(j[0])}"></label><label><span class="req">ประเภทโครงการ</span><select id="m1">${opts(D.T, j[1])}</select></label><label>ผู้รับผิดชอบโครงการ<input id="m2" value="${esc(j[2])}"></label><label>สถานะ<select id="m3">${opts(['ใช้งาน', 'ไม่ใช้งาน'], j[3])}</select></label>${isNew ? '' : '<label class="chk full"><input type="checkbox" id="oT" checked> ปรับประเภทในข้อมูลเดิมของโครงการนี้ด้วย</label><label class="chk full"><input type="checkbox" id="oO" checked> ปรับผู้รับผิดชอบในข้อมูลเดิมด้วย</label>'}`; }
+  if (k === 'project') { const j = isNew ? ['', '', '', '', '', String(ayOf(TODAY)), ''] : D.J[D.jIdx[key]]; f += `<label><span>รหัสโครงการ (ว่าง = สร้างให้อัตโนมัติ)</span><input id="m4" value="${esc(j[4] || '')}" placeholder="FP021"></label><label>ปีการศึกษาที่เปิดใช้ (คั่นด้วย ,)<input id="m5" value="${esc(j[5] || '')}" placeholder="2567,2568"></label><label class="full">ชื่ออื่น / ชื่อเดิม (บรรทัดละชื่อ ใช้จับคู่ตอนนำเข้า)<textarea id="m6" rows="3">${esc(String(j[6] || '').split('|').filter(Boolean).join('\n'))}</textarea></label>`; }
   if (k === 'type') { const t = isNew ? ['', ''] : D.types[D.T.indexOf(key)] || [key, ''];
     f = `<label class="full"><span class="req">ชื่อประเภทโครงการ</span><input id="m0" value="${esc(t[0])}"></label><label class="full">คำอธิบาย (FPTypeDesc)<textarea id="m1" rows="4">${esc(t[1])}</textarea></label>`; }
   if (k === 'year') { const cur = ayOf(TODAY), ny = Math.max(cur, ...D.Y.map(x => +x[0]).filter(y => y <= cur + 1)) + 1, y = isNew ? [ny, (ny - 543) + '-08-01', (ny - 542) + '-07-31', 'เปิด', ''] : (D.Y.find(x => +x[0] === key) || [key, (key - 543) + '-08-01', (key - 542) + '-07-31', 'เปิด', '']);
@@ -1156,7 +1192,7 @@ function editMaster(key) {
   if (k === 'person') ['mT', 'mN'].forEach(i => $(i).oninput = $(i).onchange = () => $('mPrev').textContent = joinName($('mT').value, $('mN').value));
   $('mSave').onclick = async () => {
     if (k === 'person') { if (!$('mT').value) return $('mErr').textContent = 'เลือกคำนำหน้า / ตำแหน่ง'; $('m1').value = joinName($('mT').value, $('mN').value); }
-    const n = { person: 4, branch: 2, project: 4, type: 2, year: 5 }[k], o = [...Array(n)].map((_, i) => $('m' + i).value);
+    const n = { person: 4, branch: 2, project: 7, type: 2, year: 5 }[k], o = [...Array(n)].map((_, i) => $('m' + i).value);
     if (k === 'person') { o[4] = ''; o[5] = $('mE').value.trim(); }
     const op = { cascadeBranch: !!($('oB') || {}).checked, cascadeType: !!($('oT') || {}).checked, cascadeOwner: !!($('oO') || {}).checked };
     if (!o[0]) return $('mErr').textContent = 'กรอกข้อมูลที่มีเครื่องหมาย *';
