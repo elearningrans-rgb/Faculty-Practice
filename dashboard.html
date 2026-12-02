@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0014a1">
-<script src="config.js?v=2026-12-02-1"></script>
+<script src="config.js?v=2026-12-02-2"></script>
 <script>window.FP_Q=new URLSearchParams(location.search);window.FP_BASE=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');</script>
 <script>(function(){var U=window.FP_API||'';function mk(ok,no){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,no)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);if(!/^(https:\/\/script\.google\.com\/|http:\/\/localhost)/.test(U)){no&&setTimeout(function(){no(new Error('ยังไม่ได้ตั้งค่า FP_API ในไฟล์ config.js'))});return}fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:k,a:a})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(r){if(r&&r.e!==undefined){no&&no(new Error(r.e))}else{ok&&ok(r?r.v:undefined)}}).catch(function(e){no&&no(new Error(/HTTP|JSON|Unexpected/.test(String(e&&e.message))?'เซิร์ฟเวอร์ตอบกลับผิดปกติ กรุณาลองใหม่':'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจอินเทอร์เน็ต'))})}}})}window.google={script:{run:mk()}}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -691,7 +691,7 @@ function call(fn, ...a) {
 
 /* ---------- load ---------- */
 function init(d) {
-  D = typeof d === 'string' ? JSON.parse(d) : d; D.Y = D.Y || []; D.BS = D.BS || D.B.map(b => [b, 'ใช้งาน']);
+  D = typeof d === 'string' ? JSON.parse(d) : d; D.Y = D.Y || []; D.TH = D.TH || {}; D.BS = D.BS || D.B.map(b => [b, 'ใช้งาน']);
   D.P.forEach(p => p[3] = p[3] || 'ใช้งาน'); D.J.forEach(j => j[3] = j[3] || 'ใช้งาน');
   D.R.forEach(r => { r[6] = Math.round((+r[6] || 0) * 60) / 60; r[11] = ayOf(r[3]) || 0; }); // ชั่วโมงเป็นนาทีเต็มเสมอ (คืนค่า 0.33 → 20 นาที)
   idx();
@@ -707,6 +707,9 @@ function idx() {
   D.jKey = {}; D.J.forEach((j, i) => [j[0]].concat(String(j[6] || '').split('|')).forEach(n => { const k = pjK(n); if (k && D.jKey[k] === undefined) D.jKey[k] = i; }));
   D.bOrd = D.B.map((b, i) => i).sort((a, b) => D.B[a].localeCompare(D.B[b], 'th'));
 }
+/* ชื่อพร้อมคำนำหน้า/ตำแหน่ง ณ วันที่ (ประวัติใน TitleHistory) · ไม่มีประวัติ = ชื่อปัจจุบัน */
+const pAt = (p, d) => { const h = D.TH && D.TH[p]; if (!h || !h.length || !d) return D.P[p][1]; let n = h[0][1]; for (const e of h) { if (e[0] <= d) n = e[1]; else break; } return n; };
+const pNm = p => { const a = $('fAY') && $('fAY').value; return a ? pAt(p, (a - 543 + 1) + '-07-31') : D.P[p][1]; };
 const pjK = s => String(s || '').trim().replace(/^(ชื่อ)?\s*โครงการ/, '').replace(/[\s:.\/,\-–"“”‘’'()]/g, '').toLowerCase();
 const pjFind = s => { const i = D.jKey[pjK(s)]; return i === undefined ? -1 : i; };
 function fillFilters() {
@@ -797,11 +800,11 @@ function pivot(R, mode) {
 }
 function rPeople() {
   const R = rows(), { cols, list } = pivot(R, pMode);
-  const s = pSort; list.sort((a, b) => { const va = s.k === 'name' ? D.P[a.p][1] : s.k === 'b' ? D.B[a.b] : s.k === 'tot' ? a.tot : s.k === 'n' ? a.n : (a.v[s.k] || 0), vb = s.k === 'name' ? D.P[b.p][1] : s.k === 'b' ? D.B[b.b] : s.k === 'tot' ? b.tot : s.k === 'n' ? b.n : (b.v[s.k] || 0); return (typeof va === 'string' ? va.localeCompare(vb, 'th') : va - vb) * s.d; });
+  const s = pSort; list.sort((a, b) => { const va = s.k === 'name' ? pNm(a.p) : s.k === 'b' ? D.B[a.b] : s.k === 'tot' ? a.tot : s.k === 'n' ? a.n : (a.v[s.k] || 0), vb = s.k === 'name' ? pNm(b.p) : s.k === 'b' ? D.B[b.b] : s.k === 'tot' ? b.tot : s.k === 'n' ? b.n : (b.v[s.k] || 0); return (typeof va === 'string' ? va.localeCompare(vb, 'th') : va - vb) * s.d; });
   const mx = Math.max(1, ...list.map(x => x.tot)), ar = k => s.k == k ? (s.d > 0 ? ' ▲' : ' ▼') : '';
   const tot = cols.map(c => list.reduce((a, x) => a + (x.v[c.k] || 0), 0));
   $('pTable').innerHTML = `<table><thead><tr><th class="l" data-s="name">#  ชื่อ นามสกุล${ar('name')}</th><th class="l" data-s="b">สาขา${ar('b')}</th>${cols.map(c => `<th data-s="${c.k}" title="${esc(c.n)}">${esc(c.n.length > 22 ? c.n.slice(0, 22) + '…' : c.n)}${ar(c.k)}</th>`).join('')}<th data-s="n">ครั้ง${ar('n')}</th><th data-s="tot">รวม (ชม.)${ar('tot')}</th><th></th></tr></thead>
-  <tbody>${list.map((x, i) => `<tr><td class="nm" onclick="openPerson(${x.p})">${i + 1}. ${esc(D.P[x.p][1])}</td><td class="l"><span class="tag">${short(D.B[x.b])}</span></td>${cols.map(c => `<td>${x.v[c.k] ? fh(x.v[c.k]) : '<span class="muted">–</span>'}</td>`).join('')}<td>${fmt(x.n)}</td><td><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end"><div class="bar"><div style="width:${x.tot / mx * 100}%"></div></div><b>${fh(x.tot)}</b></div></td><td><button class="btn sm ghost" title="Excel รายคน" onclick="expPerson(${x.p},'xlsx')"><i class="ti ti-file-spreadsheet"></i></button><button class="btn sm ghost" title="CSV รายคน" onclick="expPerson(${x.p},'csv')"><i class="ti ti-file-text"></i></button></td></tr>`).join('') || '<tr><td colspan="99" class="l muted">ไม่พบข้อมูล</td></tr>'}</tbody>
+  <tbody>${list.map((x, i) => `<tr><td class="nm" onclick="openPerson(${x.p})">${i + 1}. ${esc(pNm(x.p))}</td><td class="l"><span class="tag">${short(D.B[x.b])}</span></td>${cols.map(c => `<td>${x.v[c.k] ? fh(x.v[c.k]) : '<span class="muted">–</span>'}</td>`).join('')}<td>${fmt(x.n)}</td><td><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end"><div class="bar"><div style="width:${x.tot / mx * 100}%"></div></div><b>${fh(x.tot)}</b></div></td><td><button class="btn sm ghost" title="Excel รายคน" onclick="expPerson(${x.p},'xlsx')"><i class="ti ti-file-spreadsheet"></i></button><button class="btn sm ghost" title="CSV รายคน" onclick="expPerson(${x.p},'csv')"><i class="ti ti-file-text"></i></button></td></tr>`).join('') || '<tr><td colspan="99" class="l muted">ไม่พบข้อมูล</td></tr>'}</tbody>
   <tfoot><tr><td>${fmt(list.length)} คน</td><td></td>${tot.map(v => `<td>${fh(v)}</td>`).join('')}<td>${fmt(list.reduce((a, x) => a + x.n, 0))}</td><td>${fh(list.reduce((a, x) => a + x.tot, 0))}</td><td></td></tr></tfoot></table>`;
   $('pTable').querySelectorAll('th[data-s]').forEach(th => th.onclick = () => { const k = th.dataset.s, kk = isNaN(k) || k === '' ? k : +k; pSort = { k: kk, d: pSort.k == kk ? -pSort.d : -1 }; rPeople(); });
 }
@@ -812,15 +815,37 @@ function openPerson(p) {
   const H = R.reduce((a, r) => a + r[6], 0), ays = AYS.filter(y => R.some(r => r[11] == y));
   const yt = {}, bj = {}; R.forEach(r => { yt[r[11] + '|' + r[9]] = (yt[r[11] + '|' + r[9]] || 0) + r[6]; const o = bj[r[2]] || (bj[r[2]] = { h: 0, n: 0 }); o.h += r[6]; o.n++; });
   const jl = Object.entries(bj).sort((a, b) => b[1].h - a[1].h);
-  $('mbox').innerHTML = `<div class="mhead"><div class="av">${esc(P[1].replace(/^(ผู้ช่วยศาสตราจารย์|รองศาสตราจารย์|ศาสตราจารย์|อาจารย์)?\s*(ดร\.)?\s*/, '').trim()[0] || '?')}</div><div style="margin-right:auto"><h2>${esc(P[1])}</h2><div class="muted">รหัส ${P[0]} · ${esc(P[2])}</div></div>
+  $('mbox').innerHTML = `<div class="mhead"><div class="av">${esc(P[1].replace(/^(ผู้ช่วยศาสตราจารย์|รองศาสตราจารย์|ศาสตราจารย์|อาจารย์)?\s*(ดร\.)?\s*/, '').trim()[0] || '?')}</div><div style="margin-right:auto"><h2>${esc(pNm(p))}</h2><div class="muted">รหัส ${P[0]} · ${esc(P[2])}</div></div>
     <button class="btn" onclick="expPerson(${p},'xlsx')"><i class="ti ti-file-spreadsheet"></i>Excel</button><button class="btn" onclick="expPerson(${p},'csv')"><i class="ti ti-file-text"></i>CSV</button><button class="btn" onclick="doPrint()"><i class="ti ti-printer"></i>พิมพ์</button><button class="btn ghost" onclick="closeM()"><i class="ti ti-x"></i></button></div>
     <div class="grid k5 mb">${[['ti-clock-hour-4', 'ชั่วโมงรวม', fh(H)], ['ti-list-check', 'จำนวนครั้ง', fmt(R.length)], ['ti-folders', 'โครงการ', fmt(jl.length)], ['ti-calendar', 'ปีที่มีข้อมูล', ays.length]].map(x => `<div class="card kpi"><i class="ti ${x[0]}"></i><div><div class="l">${x[1]}</div><div class="v">${x[2]}</div></div></div>`).join('')}</div>
     <div class="grid g2e mb"><div class="card"><h3>ปีการศึกษา × ประเภทโครงการ</h3><div class="tw"><table><thead><tr><th class="l">ปี</th>${D.T.map(t => `<th title="${esc(t)}">${esc(t.slice(0, 14))}</th>`).join('')}<th>รวม</th></tr></thead><tbody>${ays.map(y => { const v = D.T.map((t, i) => yt[y + '|' + i] || 0); return `<tr><td>${yl(y)}</td>${v.map(x => `<td>${x ? fh(x) : '–'}</td>`).join('')}<td><b>${fh(v.reduce((a, c) => a + c, 0))}</b></td></tr>`; }).join('')}</tbody></table></div></div>
     <div class="card"><h3>ชั่วโมงตามปีการศึกษา</h3><div class="ch s"><canvas id="cP"></canvas></div></div></div>
     <div class="card mb"><h3>แยกตามโครงการ (${jl.length})</h3><div class="tw" style="max-height:300px"><table><thead><tr><th class="l">โครงการ</th><th class="l">ประเภท</th><th>ครั้ง</th><th>ชั่วโมง</th></tr></thead><tbody>${jl.map(([j, o]) => `<tr><td class="l" style="white-space:normal">${esc(D.J[j][0])}</td><td class="l"><span class="tag">${esc(D.J[j][1])}</span></td><td>${o.n}</td><td><b>${fh(o.h)}</b></td></tr>`).join('')}</tbody></table></div></div>
     <div class="card"><h3>รายการ (${fmt(R.length)})</h3><div class="tw" style="max-height:360px">${recTable(R.slice(0, 500), false)}</div>${R.length > 500 ? '<p class="muted">แสดง 500 รายการล่าสุด — ดาวน์โหลดเพื่อดูทั้งหมด</p>' : ''}</div>`;
+  $('mbox').querySelector('.mhead').insertAdjacentHTML('afterend', thHtml(p));
   $('modal').classList.add('on');
   mk('cP', { type: 'bar', data: { labels: ays.map(yl), datasets: D.T.map((t, i) => ({ label: t, data: ays.map(y => yt[y + '|' + i] || 0), backgroundColor: TC[i], borderRadius: 4 })) }, options: baseOpt(true) });
+}
+/* ---------- ประวัติคำนำหน้า / ตำแหน่ง ---------- */
+function thHtml(p) {
+  const h = (D.TH && D.TH[p]) || [], adm = isAdm(), P = D.P[p];
+  const li = h.slice().reverse().map((e, k) => { const nx = h[h.length - k]; return `<div style="position:relative;padding:0 0 10px 18px;border-left:2px solid var(--line);margin-left:6px"><span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:${k ? 'var(--line)' : 'var(--pri)'}"></span><b style="font-weight:${k ? 400 : 600}">${esc(e[1])}</b><div class="muted" style="font-size:12px">${k ? `${thDate(e[0])} – ${thDate(prevDay(nx[0]))}` : `มีผลตั้งแต่ ${thDate(e[0])} (ปัจจุบัน)`}${e[2] ? ' · ' + esc(e[2]) : ''}${e[3] ? ` · บันทึก ${esc(e[3])} โดย ${esc(e[4])}` : ''}${adm ? ` <a href="#" onclick="thDel(${p},'${e[0]}');return false" style="color:var(--bad)">ลบ</a>` : ''}</div></div>`; }).join('');
+  return `<div class="card mb"><h3><i class="ti ti-history"></i> ประวัติคำนำหน้า / ตำแหน่ง</h3>${li || `<div class="muted" style="padding:4px 0 8px">ยังไม่มีประวัติ — แสดงชื่อปัจจุบัน “${esc(P[1])}” ทุกปี</div>`}
+  ${adm ? `<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px"><div style="font-weight:600;margin-bottom:6px">+ เพิ่มตำแหน่งใหม่</div><div class="form"><label><span>ชื่อพร้อมคำนำหน้า / ตำแหน่งใหม่</span><input id="thN" value="${esc(P[1])}"></label><label><span>วันที่มีผล *</span><input id="thD" type="date" oninput="thPrev(${p})"></label><label><span>เลขที่คำสั่ง (ถ้ามี)</span><input id="thO" placeholder="มม.xxx/2569"></label></div><div id="thP" class="muted" style="font-size:13px;margin:6px 0"></div><div style="text-align:right"><button class="btn pri" onclick="thAdd(${p},this)"><i class="ti ti-device-floppy"></i>บันทึก</button></div></div>` : ''}</div>`;
+}
+const prevDay = d => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); };
+function thPrev(p) { const d = $('thD').value; $('thP').textContent = d ? `รายการก่อน ${thDate(d)} ยังแสดง “${pAt(p, prevDay(d))}” · ตั้งแต่ ${thDate(d)} แสดง “${$('thN').value.trim()}”` : ''; }
+async function thAdd(p, b) {
+  const n = $('thN').value.replace(/\s+/g, ' ').trim(), d = $('thD').value, o = $('thO').value.trim();
+  if (!n || !d) return toast('กรอกชื่อและวันที่มีผล', 1);
+  b.disabled = true; try { await call('titleSave', pin(), D.P[p][0], n, d, o); } catch (e) { b.disabled = false; return toast(e.message, 1); }
+  const h = D.TH[p] || (D.TH[p] = []); h.push([d, n, o, new Date().toISOString().slice(0, 16).replace('T', ' '), AUTH.user ? AUTH.user() : 'admin']); h.sort((x, y) => x[0].localeCompare(y[0]));
+  D.P[p][1] = h[h.length - 1][1]; toast('บันทึกประวัติตำแหน่งแล้ว'); openPerson(p); render();
+}
+async function thDel(p, d) {
+  const e = (D.TH[p] || []).find(x => x[0] === d); if (!e || !confirm(`ลบ “${e[1]}” (มีผล ${thDate(d)})?`)) return;
+  try { await call('titleDelete', pin(), D.P[p][0], d); } catch (x) { return toast(x.message, 1); }
+  D.TH[p] = D.TH[p].filter(x => x[0] !== d); if (D.TH[p].length) D.P[p][1] = D.TH[p][D.TH[p].length - 1][1]; toast('ลบแล้ว'); openPerson(p); render();
 }
 function closeM() { $('modal').classList.remove('on'); if (newPending && !busyEditing()) { newPending = false; reload(); } }
 $('modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
@@ -845,13 +870,13 @@ function openProj(j) {
   const R = rows({ noQ: true }).filter(r => r[2] === j), { list } = pivot(R, 'y'), ays = AYS.filter(y => R.some(r => r[11] == y));
   list.sort((a, b) => b.tot - a.tot);
   $('mbox').innerHTML = `<div class="mhead"><div class="av"><i class="ti ti-folder"></i></div><div style="margin-right:auto"><h2 style="font-size:17px">${esc(D.J[j][0])}</h2><div class="muted">${esc(D.J[j][1])} · ผู้รับผิดชอบ: ${esc(D.J[j][2] || '-')}</div></div><button class="btn" onclick="doPrint()"><i class="ti ti-printer"></i>พิมพ์</button><button class="btn ghost" onclick="closeM()"><i class="ti ti-x"></i></button></div>
-  <div class="card"><h3>อาจารย์ในโครงการ (${list.length})</h3><div class="tw"><table><thead><tr><th class="l">ชื่อ</th><th class="l">สาขา</th>${ays.map(y => `<th>${yl(y)}</th>`).join('')}<th>ครั้ง</th><th>รวม</th></tr></thead><tbody>${list.map(x => `<tr><td class="nm" onclick="openPerson(${x.p})">${esc(D.P[x.p][1])}</td><td class="l">${short(D.B[x.b])}</td>${ays.map(y => `<td>${x.v[y] ? fh(x.v[y]) : '–'}</td>`).join('')}<td>${x.n}</td><td><b>${fh(x.tot)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="card"><h3>อาจารย์ในโครงการ (${list.length})</h3><div class="tw"><table><thead><tr><th class="l">ชื่อ</th><th class="l">สาขา</th>${ays.map(y => `<th>${yl(y)}</th>`).join('')}<th>ครั้ง</th><th>รวม</th></tr></thead><tbody>${list.map(x => `<tr><td class="nm" onclick="openPerson(${x.p})">${esc(pNm(x.p))}</td><td class="l">${short(D.B[x.b])}</td>${ays.map(y => `<td>${x.v[y] ? fh(x.v[y]) : '–'}</td>`).join('')}<td>${x.n}</td><td><b>${fh(x.tot)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
   $('modal').classList.add('on');
 }
 
 /* ---------- records ---------- */
 function recTable(R, act) {
-  return `<table><thead><tr><th class="l">วันที่</th>${act ? '<th class="l">ชื่อ</th><th class="l">สาขา</th>' : ''}<th class="l">เวลา</th><th>ชม.</th><th class="l">โครงการ</th><th class="l">ประเภท</th><th class="l">ปีการศึกษา</th><th class="l">สถานะ</th>${act ? '<th></th>' : ''}</tr></thead><tbody>${R.map(r => `<tr class="${act && FL[r[0]] ? 'flag' : ''}"><td class="l">${thDate(r[3]) || '<span class="why">ไม่มีวันที่</span>'}${act && FL[r[0]] ? `<div class="why">${FL[r[0]].join(' · ')}</div>` : ''}</td>${act ? `<td class="l">${esc(D.P[r[1]][1])}</td><td class="l">${short(D.B[r[8]])}</td>` : ''}<td class="l">${r[4] || ''}${r[5] ? '–' + r[5] : ''}</td><td><b>${fh(r[6])}</b></td><td class="l" style="white-space:normal;min-width:200px">${esc(D.J[r[2]][0])}</td><td class="l">${esc(D.T[r[9]])}</td><td class="l">${yl(r[11])}</td><td class="l">${r[3] > TODAY ? '<span class="tag w">วันที่เกินปัจจุบัน</span>' : /ตรวจสอบ/.test(r[7]) ? `<span class="tag w">${esc(r[7])}</span>` : esc(r[7])}</td>${act ? `<td><button class="btn sm ghost" onclick="editRec(${r[0]})"><i class="ti ti-edit"></i></button><button class="btn sm ghost red" onclick="delRec(${r[0]})"><i class="ti ti-trash"></i></button></td>` : ''}</tr>`).join('')}</tbody></table>`;
+  return `<table><thead><tr><th class="l">วันที่</th>${act ? '<th class="l">ชื่อ</th><th class="l">สาขา</th>' : ''}<th class="l">เวลา</th><th>ชม.</th><th class="l">โครงการ</th><th class="l">ประเภท</th><th class="l">ปีการศึกษา</th><th class="l">สถานะ</th>${act ? '<th></th>' : ''}</tr></thead><tbody>${R.map(r => `<tr class="${act && FL[r[0]] ? 'flag' : ''}"><td class="l">${thDate(r[3]) || '<span class="why">ไม่มีวันที่</span>'}${act && FL[r[0]] ? `<div class="why">${FL[r[0]].join(' · ')}</div>` : ''}</td>${act ? `<td class="l">${esc(pAt(r[1], r[3]))}</td><td class="l">${short(D.B[r[8]])}</td>` : ''}<td class="l">${r[4] || ''}${r[5] ? '–' + r[5] : ''}</td><td><b>${fh(r[6])}</b></td><td class="l" style="white-space:normal;min-width:200px">${esc(D.J[r[2]][0])}</td><td class="l">${esc(D.T[r[9]])}</td><td class="l">${yl(r[11])}</td><td class="l">${r[3] > TODAY ? '<span class="tag w">วันที่เกินปัจจุบัน</span>' : /ตรวจสอบ/.test(r[7]) ? `<span class="tag w">${esc(r[7])}</span>` : esc(r[7])}</td>${act ? `<td><button class="btn sm ghost" onclick="editRec(${r[0]})"><i class="ti ti-edit"></i></button><button class="btn sm ghost red" onclick="delRec(${r[0]})"><i class="ti ti-trash"></i></button></td>` : ''}</tr>`).join('')}</tbody></table>`;
 }
 let rFlag = '', FL = {};
 const FLAGS = [['', 'ทั้งหมด'], ['date', 'วันที่ผิด/ล่วงหน้า'], ['nodate', 'ไม่มีวันที่'], ['dup', 'ข้อมูลซ้ำ'], ['hrs', 'ชั่วโมงผิดปกติ'], ['chk', 'สถานะรอตรวจ']];
@@ -1053,11 +1078,11 @@ function saveBook(sheets, name, type) {
   XLSX.writeFile(wb, name + '.xlsx');
 }
 const r2 = n => ceil5(n);
-function recAoa(R) { return [['ID', 'รหัสบุคคล', 'ชื่อ นามสกุล', 'สาขา', 'วันที่', 'ปีการศึกษา', 'ปีงบประมาณ', 'เวลาเริ่ม', 'เวลาสิ้นสุด', 'จำนวนชั่วโมง', 'โครงการ', 'ผู้รับผิดชอบโครงการ', 'ประเภทโครงการ', 'สถานะตรวจสอบ'], ...R.map(r => [r[0], D.P[r[1]][0], D.P[r[1]][1], D.B[r[8]], r[3], yl(r[11]), r[10], r[4], r[5], r2(r[6]), D.J[r[2]][0], D.J[r[2]][2], D.T[r[9]], r[7]])]; }
+function recAoa(R) { return [['ID', 'รหัสบุคคล', 'ชื่อ นามสกุล', 'สาขา', 'วันที่', 'ปีการศึกษา', 'ปีงบประมาณ', 'เวลาเริ่ม', 'เวลาสิ้นสุด', 'จำนวนชั่วโมง', 'โครงการ', 'ผู้รับผิดชอบโครงการ', 'ประเภทโครงการ', 'สถานะตรวจสอบ'], ...R.map(r => [r[0], D.P[r[1]][0], pAt(r[1], r[3]), D.B[r[8]], r[3], yl(r[11]), r[10], r[4], r[5], r2(r[6]), D.J[r[2]][0], D.J[r[2]][2], D.T[r[9]], r[7]])]; }
 function pivAoa(R, mode) {
   const { cols, list } = pivot(R, mode); list.sort((a, b) => D.B[a.b].localeCompare(D.B[b.b], 'th') || b.tot - a.tot);
   const foot = ['', 'รวม', '', ...cols.map(c => r2(list.reduce((a, x) => a + (x.v[c.k] || 0), 0))), list.reduce((a, x) => a + x.n, 0), r2(list.reduce((a, x) => a + x.tot, 0))];
-  return [['รหัสบุคคล', 'ชื่อ นามสกุล', 'สาขา', ...cols.map(c => c.n), 'จำนวนครั้ง', 'รวมชั่วโมง'], ...list.map(x => [D.P[x.p][0], D.P[x.p][1], D.B[x.b], ...cols.map(c => r2(x.v[c.k] || 0)), x.n, r2(x.tot)]), foot];
+  return [['รหัสบุคคล', 'ชื่อ นามสกุล', 'สาขา', ...cols.map(c => c.n), 'จำนวนครั้ง', 'รวมชั่วโมง'], ...list.map(x => [D.P[x.p][0], pNm(x.p), D.B[x.b], ...cols.map(c => r2(x.v[c.k] || 0)), x.n, r2(x.tot)]), foot];
 }
 function tag() { const ay = $('fAY').value, b = $('fB').value; return (b !== '' ? short(D.B[b]) : 'ทุกสาขา') + '_' + (ay ? 'ปี' + ay : 'ทุกปี'); }
 function bookFor(R) { return { 'รายคน×ประเภท': pivAoa(R, 't'), 'รายคน×ปีการศึกษา': pivAoa(R, 'y'), 'รายคน×โครงการ': pivAoa(R, 'j'), 'สาขา×ปีการศึกษา': heatAoa(R), 'รายการทั้งหมด': recAoa(R) }; }
@@ -1085,7 +1110,7 @@ function expProj(t) {
   const s = [['โครงการ', 'ประเภท', 'ผู้รับผิดชอบ', 'จำนวนอาจารย์', 'จำนวนครั้ง', ...ays.map(y => ylp('ปี ', y)), 'รวมชั่วโมง'], ...L.map(o => [D.J[o.j][0], D.J[o.j][1], D.J[o.j][2], o.ps.size, o.n, ...ays.map(y => r2(o.ay[y] || 0)), r2(o.h)])];
   if (t === 'csv') return saveBook({ x: s }, 'FP_โครงการ_' + tag(), 'csv');
   const pj = [['โครงการ', 'รหัสบุคคล', 'ชื่อ นามสกุล', 'สาขา', 'จำนวนครั้ง', 'ชั่วโมง']], m = {};
-  R.forEach(r => { const k = r[2] + '|' + r[1]; const o = m[k] || (m[k] = [D.J[r[2]][0], D.P[r[1]][0], D.P[r[1]][1], D.B[r[8]], 0, 0]); o[4]++; o[5] += r[6]; });
+  R.forEach(r => { const k = r[2] + '|' + r[1]; const o = m[k] || (m[k] = [D.J[r[2]][0], D.P[r[1]][0], pNm(r[1]), D.B[r[8]], 0, 0]); o[4]++; o[5] += r[6]; });
   Object.values(m).sort((a, b) => a[0].localeCompare(b[0], 'th') || b[5] - a[5]).forEach(o => pj.push([...o.slice(0, 5), r2(o[5])]));
   saveBook({ 'สรุปรายโครงการ': s, 'โครงการ×อาจารย์': pj }, 'FP_โครงการ_' + tag(), 'xlsx');
 }
@@ -1351,12 +1376,12 @@ function doPrint() {
 }
 function printAll() {
   closeMenus(); const R = rows(), { list } = pivot(R, 't'); if (!list.length) return toast('ไม่พบข้อมูล', 1);
-  list.sort((a, b) => D.B[a.b].localeCompare(D.B[b.b], 'th') || D.P[a.p][1].localeCompare(D.P[b.p][1], 'th'));
+  list.sort((a, b) => D.B[a.b].localeCompare(D.B[b.b], 'th') || pNm(a.p).localeCompare(pNm(b.p), 'th'));
   const by = {}; R.forEach(r => (by[r[1]] || (by[r[1]] = [])).push(r)); const ft = fltText();
   $('pa').innerHTML = list.map(x => {
     const PR = by[x.p], ays = AYS.filter(y => PR.some(r => r[11] == y)), yt = {}, bj = {};
     PR.forEach(r => { yt[r[11] + '|' + r[9]] = (yt[r[11] + '|' + r[9]] || 0) + r[6]; const o = bj[r[2]] || (bj[r[2]] = { h: 0, n: 0 }); o.h += r[6]; o.n++; });
-    return `<div class="pp"><div style="border-bottom:2px solid var(--pri);padding-bottom:6px;margin-bottom:8px"><h2>${esc(D.P[x.p][1])}</h2><div class="muted">รหัส ${D.P[x.p][0]} · ${esc(D.B[x.b])} · ${ft}</div></div>
+    return `<div class="pp"><div style="border-bottom:2px solid var(--pri);padding-bottom:6px;margin-bottom:8px"><h2>${esc(pNm(x.p))}</h2><div class="muted">รหัส ${D.P[x.p][0]} · ${esc(D.B[x.b])} · ${ft}</div></div>
     <p><b>ชั่วโมงรวม ${fh(x.tot)} ชม.</b> · ${fmt(x.n)} ครั้ง · ${Object.keys(bj).length} โครงการ</p>
     <table><thead><tr><th class="l">ปีการศึกษา</th>${D.T.map(t => `<th>${esc(t)}</th>`).join('')}<th>รวม</th></tr></thead><tbody>${ays.map(y => { const v = D.T.map((t, i) => yt[y + '|' + i] || 0); return `<tr><td>${yl(y)}</td>${v.map(n => `<td>${n ? fh(n) : '–'}</td>`).join('')}<td><b>${fh(v.reduce((a, c) => a + c, 0))}</b></td></tr>`; }).join('')}</tbody></table>
     <table style="margin-top:10px"><thead><tr><th class="l">โครงการ</th><th class="l">ประเภท</th><th>ครั้ง</th><th>ชั่วโมง</th></tr></thead><tbody>${Object.entries(bj).sort((a, b) => b[1].h - a[1].h).map(([j, o]) => `<tr><td class="l" style="white-space:normal">${esc(D.J[j][0])}</td><td class="l">${esc(D.J[j][1])}</td><td>${o.n}</td><td>${fh(o.h)}</td></tr>`).join('')}</tbody></table></div>`;
