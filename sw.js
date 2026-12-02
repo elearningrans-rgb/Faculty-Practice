@@ -1,5 +1,5 @@
 /* Service worker — FP RSON (ไม่เก็บข้อมูลจาก Google Sheet ใด ๆ ในแคช) */
-const CACHE = 'fp-2026-12-02-2';
+const CACHE = 'fp-2026-12-02-3';
 const SHELL = ['./', 'index.html', 'dashboard.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
